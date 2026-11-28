@@ -10,7 +10,7 @@ PrefabInstance:
     m_Modifications:
     - target: {fileID: 6549476639993055249, guid: 7c090dfc7df70e343b3780f0b82ff429, type: 3}
       propertyPath: m_Name
-      value: HorizontalCenterBar Variant
+      value: HeaderCenterBar Variant
       objectReference: {fileID: 0}
     - target: {fileID: 7725809858706836442, guid: 7c090dfc7df70e343b3780f0b82ff429, type: 3}
       propertyPath: m_Pivot.x
@@ -125,3 +125,4 @@ MonoBehaviour:
   container: {fileID: 995461980577001314}
   _squareButtonPrefab: {fileID: 8889032159102425111, guid: 868c0e648a9ae504bafd14bbced101ea, type: 3}
   buttonListSO: {fileID: 11400000, guid: 66f310e298911b54aadc1f46e79172bd, type: 2}
+  _isAllowEnableDisableButton: 1

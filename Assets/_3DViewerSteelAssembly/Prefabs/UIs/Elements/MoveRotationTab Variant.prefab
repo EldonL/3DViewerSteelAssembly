@@ -125,3 +125,4 @@ MonoBehaviour:
   container: {fileID: 6514129413193545908}
   _squareButtonPrefab: {fileID: 8889032159102425111, guid: 868c0e648a9ae504bafd14bbced101ea, type: 3}
   buttonListSO: {fileID: 11400000, guid: 3c41a59113f1e164e8cffcd8a1519824, type: 2}
+  _isAllowEnableDisableButton: 1
