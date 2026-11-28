@@ -17,6 +17,7 @@ namespace ThreeDViewerSteelAssembly.SceneControllers
         }
         [SerializeField] private Camera _camera;
         private float _moveSpeed = 0.1f;
+        private float _zoomSpeed = 0.01f;
         private ActiveModelNavigation _activeModelNavigation = ActiveModelNavigation.None;
         private Vector2 _lastMousePos;
 
@@ -31,6 +32,7 @@ namespace ThreeDViewerSteelAssembly.SceneControllers
         {
             Move();
             Rotate();
+            Zoom();
         }
 
         public void OnOpenConfirmView()
@@ -77,13 +79,27 @@ namespace ThreeDViewerSteelAssembly.SceneControllers
         {
             _activeModelNavigation = ActiveModelNavigation.Rotate;
         }
-        
+
         private void Rotate()
         {
             if (_activeModelNavigation != ActiveModelNavigation.Rotate)
             {
                 return;
             }
+        }
+        
+        private void Zoom()
+        {
+            var mouse = Mouse.current;
+
+            float scroll = mouse.scroll.ReadValue().y;
+            if (Mathf.Approximately(scroll, 0f))
+            {
+                return;                
+            }
+
+            _camera.transform.position += _camera.transform.forward * scroll * _zoomSpeed;
+            
         }
     }
 
