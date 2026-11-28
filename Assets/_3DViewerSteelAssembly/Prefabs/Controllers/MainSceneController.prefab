@@ -9,12 +9,14 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 8389448138698241944}
+  - component: {fileID: 2228979194882177998}
   - component: {fileID: 6761832783750931718}
   - component: {fileID: 5518855372453220549}
   - component: {fileID: 8264649072596376910}
-  - component: {fileID: 2228979194882177998}
   - component: {fileID: 7676440472882373487}
   - component: {fileID: 9011484034992144883}
+  - component: {fileID: 3915284505324565377}
+  - component: {fileID: 6733363416726346210}
   m_Layer: 5
   m_Name: MainSceneController
   m_TagString: Untagged
@@ -42,6 +44,22 @@ RectTransform:
   m_AnchoredPosition: {x: 0, y: 0}
   m_SizeDelta: {x: 0, y: 0}
   m_Pivot: {x: 0, y: 0}
+--- !u!114 &2228979194882177998
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4918561225164264583}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 73ea2dc73e6a6f94d8f9d9a20941dc80, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  viewSpawnPoint:
+  - {fileID: 2173327229806358335}
+  Views: {fileID: 11400000, guid: 35d45473080b9a54c92e2d9a5d2a1942, type: 2}
+  _camera: {fileID: 0}
 --- !u!223 &6761832783750931718
 Canvas:
   m_ObjectHideFlags: 0
@@ -105,21 +123,6 @@ MonoBehaviour:
   m_BlockingMask:
     serializedVersion: 2
     m_Bits: 4294967295
---- !u!114 &2228979194882177998
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 4918561225164264583}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 73ea2dc73e6a6f94d8f9d9a20941dc80, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  viewSpawnPoint:
-  - {fileID: 2173327229806358335}
-  Views: {fileID: 11400000, guid: 35d45473080b9a54c92e2d9a5d2a1942, type: 2}
 --- !u!114 &7676440472882373487
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -169,6 +172,64 @@ MonoBehaviour:
         m_TargetAssemblyTypeName: ThreeDViewerSteelAssembly.SceneControllers.MainSceneController,
           Assembly-CSharp
         m_MethodName: OnOpenMeasureTool
+        m_Mode: 1
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
+--- !u!114 &3915284505324565377
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4918561225164264583}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 65e8fc9c056279044959d67ca92f6a43, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  sendReceiveEventSO: {fileID: 11400000, guid: 7bea3e42a8e281a4c9f5a5dcac2cbbb3, type: 2}
+  response:
+    m_PersistentCalls:
+      m_Calls:
+      - m_Target: {fileID: 2228979194882177998}
+        m_TargetAssemblyTypeName: ThreeDViewerSteelAssembly.SceneControllers.MainSceneController,
+          Assembly-CSharp
+        m_MethodName: OnMovePressed
+        m_Mode: 1
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
+--- !u!114 &6733363416726346210
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4918561225164264583}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 65e8fc9c056279044959d67ca92f6a43, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  sendReceiveEventSO: {fileID: 11400000, guid: b1af45a5f6006d74fa77638160e486f9, type: 2}
+  response:
+    m_PersistentCalls:
+      m_Calls:
+      - m_Target: {fileID: 2228979194882177998}
+        m_TargetAssemblyTypeName: ThreeDViewerSteelAssembly.SceneControllers.MainSceneController,
+          Assembly-CSharp
+        m_MethodName: OnResetPressed
         m_Mode: 1
         m_Arguments:
           m_ObjectArgument: {fileID: 0}

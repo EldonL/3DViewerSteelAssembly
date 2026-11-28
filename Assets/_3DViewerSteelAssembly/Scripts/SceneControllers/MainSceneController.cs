@@ -1,4 +1,7 @@
+using UnityEngine;
 using ThreeDViewerSteelAssembly.UIs.Menus.Views;
+using UnityEngine.InputSystem;
+
 namespace ThreeDViewerSteelAssembly.SceneControllers
 {
 
@@ -6,12 +9,27 @@ namespace ThreeDViewerSteelAssembly.SceneControllers
     {
         private ConfirmView _confirmView;
         private MainView _mainView;
+        private enum ActiveModelNavigation
+        {
+            None,
+            Move,
+            Rotate
+        }
+        [SerializeField] private Camera _camera;
+        private float _moveSpeed = 0.1f;
+        private ActiveModelNavigation _activeModelNavigation = ActiveModelNavigation.None;
+        private Vector2 _lastMousePos;
+
         protected override void Start()
         {
             base.Start();
             _mainView = ShowView(ViewType.mainView) as MainView;
             _mainView.HideMeasureBar();
-
+        }
+        
+        private void Update()
+        {
+            Move();
         }
 
         public void OnOpenConfirmView()
@@ -28,6 +46,40 @@ namespace ThreeDViewerSteelAssembly.SceneControllers
                 _confirmView.Back();
             }
             _mainView.ShowMeasureBar();
+        }
+
+        public void OnMovePressed()
+        {
+            _activeModelNavigation = ActiveModelNavigation.Move;
+        }
+        private void Move()
+        {
+            if (_activeModelNavigation != ActiveModelNavigation.Move)
+            {
+                return;
+            }
+            var currentMousePos = Mouse.current.position.ReadValue();
+            if (!Mouse.current.leftButton.isPressed)
+            {
+                _lastMousePos = currentMousePos;
+                return;
+            }
+
+
+            var delta = currentMousePos - _lastMousePos;
+            _camera.transform.position -= (_camera.transform.right * delta.x + _camera.transform.up * delta.y) * _moveSpeed;
+
+            _lastMousePos = currentMousePos;
+        }
+
+        public void OnResetPressed()
+        {
+            _activeModelNavigation = ActiveModelNavigation.Rotate;
+        }
+        
+        private void Rotate()
+        {
+            
         }
     }
 

@@ -14,5 +14,5 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   _buttonName: Move
   _buttonSprite: {fileID: 21300000, guid: 61cb30a92cf20fa4894032a494bcdc9e, type: 3}
-  _onButtonClickAction: {fileID: 11400000, guid: 343b23b4d5dfd0b4b8a0816aa7f3e7d7, type: 2}
+  _onButtonClickAction: {fileID: 11400000, guid: 7bea3e42a8e281a4c9f5a5dcac2cbbb3, type: 2}
   _isInteractable: 1
