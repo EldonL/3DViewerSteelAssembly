@@ -30,6 +30,7 @@ namespace ThreeDViewerSteelAssembly.SceneControllers
         private void Update()
         {
             Move();
+            Rotate();
         }
 
         public void OnOpenConfirmView()
@@ -79,7 +80,10 @@ namespace ThreeDViewerSteelAssembly.SceneControllers
         
         private void Rotate()
         {
-            
+            if (_activeModelNavigation != ActiveModelNavigation.Rotate)
+            {
+                return;
+            }
         }
     }
 
