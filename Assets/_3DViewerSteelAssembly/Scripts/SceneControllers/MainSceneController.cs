@@ -20,12 +20,14 @@ namespace ThreeDViewerSteelAssembly.SceneControllers
         private float _zoomSpeed = 0.01f;
         private ActiveModelNavigation _activeModelNavigation = ActiveModelNavigation.None;
         private Vector2 _lastMousePos;
+        private Vector3 _cameraStartTransform; 
 
         protected override void Start()
         {
             base.Start();
             _mainView = ShowView(ViewType.mainView) as MainView;
             _mainView.HideMeasureBar();
+            _cameraStartTransform = _camera.transform.position;
         }
         
         private void Update()
@@ -75,7 +77,7 @@ namespace ThreeDViewerSteelAssembly.SceneControllers
             _lastMousePos = currentMousePos;
         }
 
-        public void OnResetPressed()
+        public void OnRotatePressed()
         {
             _activeModelNavigation = ActiveModelNavigation.Rotate;
         }
@@ -87,7 +89,7 @@ namespace ThreeDViewerSteelAssembly.SceneControllers
                 return;
             }
         }
-        
+
         private void Zoom()
         {
             var mouse = Mouse.current;
@@ -95,11 +97,16 @@ namespace ThreeDViewerSteelAssembly.SceneControllers
             float scroll = mouse.scroll.ReadValue().y;
             if (Mathf.Approximately(scroll, 0f))
             {
-                return;                
+                return;
             }
 
             _camera.transform.position += _camera.transform.forward * scroll * _zoomSpeed;
-            
+
+        }
+        
+        public void OnResetPressed()
+        {
+            _camera.transform.position = _cameraStartTransform;
         }
     }
 
