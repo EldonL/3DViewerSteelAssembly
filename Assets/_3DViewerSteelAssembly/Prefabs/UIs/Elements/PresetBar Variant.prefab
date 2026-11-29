@@ -103,6 +103,11 @@ PrefabInstance:
       insertIndex: -1
       addedObject: {fileID: 2197337140358574586}
   m_SourcePrefab: {fileID: 100100000, guid: 8126ad69b4fe4564a9f8bdb7c9621093, type: 3}
+--- !u!224 &3553900840295643412 stripped
+RectTransform:
+  m_CorrespondingSourceObject: {fileID: 3035043435156606427, guid: 8126ad69b4fe4564a9f8bdb7c9621093, type: 3}
+  m_PrefabInstance: {fileID: 1967894987793020111}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1 &4704374301329569028 stripped
 GameObject:
   m_CorrespondingSourceObject: {fileID: 6486896022425764299, guid: 8126ad69b4fe4564a9f8bdb7c9621093, type: 3}
@@ -120,10 +125,11 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 022b4613f0732d142bfd517a3a7b9d31, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  container: {fileID: 5307863478858057349}
+  _container: {fileID: 3553900840295643412}
   _squareButtonPrefab: {fileID: 8889032159102425111, guid: 868c0e648a9ae504bafd14bbced101ea, type: 3}
-  buttonListSO: {fileID: 11400000, guid: e16d8e50a726fd2419d306fc9c1b74b1, type: 2}
+  ButtonSOList: {fileID: 11400000, guid: e16d8e50a726fd2419d306fc9c1b74b1, type: 2}
   _isAllowEnableDisableButton: 0
+  _onSetPresetButtonId: {fileID: 11400000, guid: f910dadc87a5a2d459ebbfd2163312ce, type: 2}
 --- !u!114 &2197337140358574586
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -155,8 +161,3 @@ MonoBehaviour:
           m_StringArgument: 
           m_BoolArgument: 0
         m_CallState: 2
---- !u!224 &5307863478858057349 stripped
-RectTransform:
-  m_CorrespondingSourceObject: {fileID: 5973479163862331978, guid: 8126ad69b4fe4564a9f8bdb7c9621093, type: 3}
-  m_PrefabInstance: {fileID: 1967894987793020111}
-  m_PrefabAsset: {fileID: 0}

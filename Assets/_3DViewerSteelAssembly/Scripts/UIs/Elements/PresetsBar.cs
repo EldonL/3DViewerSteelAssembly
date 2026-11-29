@@ -1,19 +1,31 @@
 
+using System.Linq;
+using ThreeDViewerSteelAssembly.UIs.Buttons;
+using UnityEngine;
+
 namespace ThreeDViewerSteelAssembly.UIs.Elements
 {
     public class PresetsBar : SideBar
     {
+        [SerializeField] private SendReceiveIntEventSO _onSetPresetButtonId;
+
+        protected override void OnSquareButtonClicked(SquareButton clickedButton)
+        {
+            _onSetPresetButtonId?.RaiseEvent(clickedButton.ButtonId);
+        }
+
         public void DisableSelectedPresetViewButton(int id)
         {
-            foreach (var squareButtonPrefab in SquareButtonPrefabs)
-            {
-                if (squareButtonPrefab.ButtonId == id)
+            foreach (var squareButton in SquareButtonPrefabs)
+            {               
+                if (squareButton.ButtonId == id)
                 {
-                    squareButtonPrefab.gameObject.SetActive(false);
+                    squareButton.gameObject.SetActive(false);
                     continue;
                 }
-                squareButtonPrefab.gameObject.SetActive(true);
+                squareButton.gameObject.SetActive(true);
             }
+            IsEnableContainer(false);
 
         }
         

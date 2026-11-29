@@ -8,10 +8,9 @@ namespace ThreeDViewerSteelAssembly.UIs.Elements
 {
     public abstract class SideBar : MonoBehaviour
     {
-
-        [SerializeField] private Transform container;
+        [SerializeField] private Transform _container;
         [SerializeField] private SquareButton _squareButtonPrefab;
-        [SerializeField] private ButtonListSO buttonListSO;
+        [SerializeField] protected ButtonListSO ButtonSOList;
         [SerializeField] private bool _isAllowEnableDisableButton;//should be true for tools rail, MoveRotate bar. false for top right (e.g reset) and rotate (bottom center) because those can be clicked multiple times
         protected List<SquareButton> SquareButtonPrefabs = new List<SquareButton>(); 
 
@@ -21,14 +20,29 @@ namespace ThreeDViewerSteelAssembly.UIs.Elements
         {
             Init();
         }
-        internal void Init()
+        protected virtual void Init()
         {
-            foreach (var b in buttonListSO.ButtonSOs)
+            foreach (var b in ButtonSOList.ButtonSOs)
             {
-                var result = Instantiate(_squareButtonPrefab, container);
-                result.Init(b.ButtonId,b.ButtonName, b.ButtonSprite, b.OnButtonClickAction, b.IsInteractable, EnableDisableButton, b.SubMenu);
+                var result = Instantiate(_squareButtonPrefab, _container);
+                result.Init(b.ButtonId, b.ButtonName, b.ButtonSprite, b.OnButtonClickAction, b.IsInteractable, HandleSquareButtonClicked, b.SubMenu);
                 SquareButtonPrefabs.Add(result);
             }
+        }
+
+        internal void IsEnableContainer(bool isEnable)
+        {
+            _container.gameObject.SetActive(isEnable);
+        }
+
+        private void HandleSquareButtonClicked(SquareButton clickedButton)
+        {
+            EnableDisableButton(clickedButton);
+            OnSquareButtonClicked(clickedButton);
+        }
+
+        protected virtual void OnSquareButtonClicked(SquareButton clickedButton)
+        {
         }
 
         private void EnableDisableButton(SquareButton clickedButton)

@@ -8,6 +8,10 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 0}
     m_Modifications:
+    - target: {fileID: 3035043435156606427, guid: 8126ad69b4fe4564a9f8bdb7c9621093, type: 3}
+      propertyPath: m_SizeDelta.x
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 5973479163862331978, guid: 8126ad69b4fe4564a9f8bdb7c9621093, type: 3}
       propertyPath: m_Pivot.x
       value: 0.5
@@ -108,11 +112,6 @@ PrefabInstance:
       insertIndex: -1
       addedObject: {fileID: 5611897866181307624}
   m_SourcePrefab: {fileID: 100100000, guid: 8126ad69b4fe4564a9f8bdb7c9621093, type: 3}
---- !u!224 &1611167633635597725 stripped
-RectTransform:
-  m_CorrespondingSourceObject: {fileID: 5973479163862331978, guid: 8126ad69b4fe4564a9f8bdb7c9621093, type: 3}
-  m_PrefabInstance: {fileID: 4952283709962383319}
-  m_PrefabAsset: {fileID: 0}
 --- !u!1 &2214678495246151196 stripped
 GameObject:
   m_CorrespondingSourceObject: {fileID: 6486896022425764299, guid: 8126ad69b4fe4564a9f8bdb7c9621093, type: 3}
@@ -130,7 +129,12 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 60281eda67b5d294aadf705a7efbea3e, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  container: {fileID: 1611167633635597725}
+  _container: {fileID: 7972682126768661004}
   _squareButtonPrefab: {fileID: 8889032159102425111, guid: 868c0e648a9ae504bafd14bbced101ea, type: 3}
-  buttonListSO: {fileID: 11400000, guid: 247570c7730a5b444a8b71d2be09a60f, type: 2}
+  ButtonSOList: {fileID: 11400000, guid: 247570c7730a5b444a8b71d2be09a60f, type: 2}
   _isAllowEnableDisableButton: 1
+--- !u!224 &7972682126768661004 stripped
+RectTransform:
+  m_CorrespondingSourceObject: {fileID: 3035043435156606427, guid: 8126ad69b4fe4564a9f8bdb7c9621093, type: 3}
+  m_PrefabInstance: {fileID: 4952283709962383319}
+  m_PrefabAsset: {fileID: 0}

@@ -100,9 +100,9 @@ PrefabInstance:
       insertIndex: -1
       addedObject: {fileID: 5038673012917333655}
   m_SourcePrefab: {fileID: 100100000, guid: 7c090dfc7df70e343b3780f0b82ff429, type: 3}
---- !u!224 &6514129413193545908 stripped
+--- !u!224 &1535491311799928884 stripped
 RectTransform:
-  m_CorrespondingSourceObject: {fileID: 7725809858706836442, guid: 7c090dfc7df70e343b3780f0b82ff429, type: 3}
+  m_CorrespondingSourceObject: {fileID: 2602632139765005146, guid: 7c090dfc7df70e343b3780f0b82ff429, type: 3}
   m_PrefabInstance: {fileID: 3553693127480816494}
   m_PrefabAsset: {fileID: 0}
 --- !u!1 &7761157222410550143 stripped
@@ -122,7 +122,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 5015746f5565636428b4472a6fbac789, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  container: {fileID: 6514129413193545908}
+  _container: {fileID: 1535491311799928884}
   _squareButtonPrefab: {fileID: 8889032159102425111, guid: 868c0e648a9ae504bafd14bbced101ea, type: 3}
-  buttonListSO: {fileID: 11400000, guid: 3c41a59113f1e164e8cffcd8a1519824, type: 2}
+  ButtonSOList: {fileID: 11400000, guid: 3c41a59113f1e164e8cffcd8a1519824, type: 2}
   _isAllowEnableDisableButton: 1

@@ -20,7 +20,6 @@ namespace ThreeDViewerSteelAssembly.UIs.Buttons
         private SideBar _subMenuPrefab;
         private SideBar _subMenuInstance;
 
-        [SerializeField] private SendReceiveIntEventSO _onSetPresetButtonId;
         internal void Init(int buttonId,string buttonName, Sprite buttonImage, SendReceiveEventSO onButtonClickAction, bool isInteractable, Action<SquareButton> onClicked, SideBar subMenuPrefab)
         {
             _buttonId = buttonId;
@@ -36,21 +35,24 @@ namespace ThreeDViewerSteelAssembly.UIs.Buttons
             _canInteract = isInteractable;
         }
 
+        private void OnDestroy()
+        {
+            _buttonElement.onClick.RemoveAllListeners();
+        }
         private void OnButtonClicked()
         {
             _onClicked?.Invoke(this);
             _onButtonClickAction?.RaiseEvent();
-            _onSetPresetButtonId.RaiseEvent(ButtonId);
 
             if (_subMenuPrefab == null)
             {
                 return;
             }
-            if (_subMenuPrefab != null)
+            if (_subMenuInstance ==null)
             {
                 _subMenuInstance = Instantiate(_subMenuPrefab, transform);
             }
-            _subMenuInstance.gameObject.SetActive(true);
+            _subMenuInstance.IsEnableContainer(true);
             
         }
 
@@ -59,10 +61,11 @@ namespace ThreeDViewerSteelAssembly.UIs.Buttons
             _buttonElement.interactable = isInteractable;
         }
 
-        private void OnDestroy()
+        internal void SetImage(Sprite sprite)
         {
-            _buttonElement.onClick.RemoveAllListeners();
+            _buttonImage.sprite = sprite; 
         }
+        
     }
 
 }

@@ -117,11 +117,12 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 3a43b5db448e4d145bb28c16df1ab7d8, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  container: {fileID: 2438842893951106136}
+  _container: {fileID: 7994309037035048152}
   _squareButtonPrefab: {fileID: 8889032159102425111, guid: 868c0e648a9ae504bafd14bbced101ea, type: 3}
-  buttonListSO: {fileID: 11400000, guid: 8649e6d4571297942b53aa2ee42286a8, type: 2}
---- !u!224 &2438842893951106136 stripped
+  ButtonSOList: {fileID: 11400000, guid: 8649e6d4571297942b53aa2ee42286a8, type: 2}
+  _isAllowEnableDisableButton: 0
+--- !u!224 &7994309037035048152 stripped
 RectTransform:
-  m_CorrespondingSourceObject: {fileID: 7725809858706836442, guid: 7c090dfc7df70e343b3780f0b82ff429, type: 3}
+  m_CorrespondingSourceObject: {fileID: 2602632139765005146, guid: 7c090dfc7df70e343b3780f0b82ff429, type: 3}
   m_PrefabInstance: {fileID: 5399558198851958658}
   m_PrefabAsset: {fileID: 0}
