@@ -27,6 +27,8 @@ namespace ThreeDViewerSteelAssembly.UIs.Buttons
             _onClicked = onClicked;
             _subMenuPrefab = subMenuPrefab;
             _buttonElement.onClick.AddListener(OnButtonClicked);
+
+
             SetInteractable(isInteractable);
             _canInteract = isInteractable;
         }
@@ -40,15 +42,12 @@ namespace ThreeDViewerSteelAssembly.UIs.Buttons
             {
                 return;
             }
-
-            if (_subMenuInstance == null)
+            if (_subMenuPrefab != null)
             {
                 _subMenuInstance = Instantiate(_subMenuPrefab, transform);
             }
-            else
-            {
-                _subMenuInstance.gameObject.SetActive(true);
-            }
+            _subMenuInstance.gameObject.SetActive(true);
+            
         }
 
         internal void SetInteractable(bool isInteractable)
