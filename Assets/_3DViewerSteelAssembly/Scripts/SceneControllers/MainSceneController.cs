@@ -27,7 +27,7 @@ namespace ThreeDViewerSteelAssembly.SceneControllers
         private Quaternion _selectedModelStartRotation;
         [SerializeField] private GameObject _pivot;
         private Vector3 _pivotStartPosition;
-        private readonly RaycastHit[] _pivotRaycastHits = new RaycastHit[64];
+        private readonly RaycastHit[] _pivotRaycastHits = new RaycastHit[32];
         private bool _isRotatingDrag;
 
         protected override void Start()
@@ -38,8 +38,8 @@ namespace ThreeDViewerSteelAssembly.SceneControllers
             _cameraStartPosition = _camera.transform.position;
             _selectedModelStartPosition = _selectedModel.transform.position;
             _selectedModelStartRotation = _selectedModel.transform.rotation;
-            _pivotStartPosition = GetSelectedModelBounds().center;
-            _pivot.transform.position = _pivotStartPosition;
+            UpdatePivotFromViewCenter();
+            _pivotStartPosition = _pivot.transform.position;
             _pivot.SetActive(false);
             Top();
         }
@@ -129,28 +129,9 @@ namespace ThreeDViewerSteelAssembly.SceneControllers
             RotateObjectAroundCurrentPivot(Vector3.right, -delta.y * _rotationSpeed);
             _lastMousePos = currentMousePos;
         }
-
-        private Bounds GetSelectedModelBounds()
-        {
-            var renderers = _selectedModel.GetComponentsInChildren<Renderer>();
-            if (renderers.Length == 0)
-            {
-                Debug.LogError("The selected model has no renderers; its pivot cannot be initialized from its bounds.", _selectedModel);
-                return new Bounds(_selectedModel.transform.position, Vector3.zero);
-            }
-
-            var bounds = renderers[0].bounds;
-            for (var i = 1; i < renderers.Length; i++)
-            {
-                bounds.Encapsulate(renderers[i].bounds);
-            }
-
-            return bounds;
-        }
-
         private void UpdatePivotFromViewCenter()
         {
-            Physics.SyncTransforms();
+
             var centerRay = _camera.ViewportPointToRay(new Vector3(0.5f, 0.5f));
             var hitCount = Physics.RaycastNonAlloc(centerRay, _pivotRaycastHits, _camera.farClipPlane);
             var closestDistance = float.PositiveInfinity;
@@ -160,12 +141,6 @@ namespace ThreeDViewerSteelAssembly.SceneControllers
             for (var i = 0; i < hitCount; i++)
             {
                 var hit = _pivotRaycastHits[i];
-                var hitTransform = hit.collider.transform;
-                if (hitTransform != _selectedModel.transform && !hitTransform.IsChildOf(_selectedModel.transform))
-                {
-                    continue;
-                }
-
                 if (hit.distance < closestDistance)
                 {
                     closestDistance = hit.distance;
@@ -257,8 +232,7 @@ namespace ThreeDViewerSteelAssembly.SceneControllers
             _pivot.transform.position = _pivotStartPosition;
             _selectedModel.transform.position = _selectedModelStartPosition;
             _selectedModel.transform.rotation = _selectedModelStartRotation;
-            _isRotatingDrag = false;
-            _pivot.SetActive(false);
+
             Top();
         }
 
