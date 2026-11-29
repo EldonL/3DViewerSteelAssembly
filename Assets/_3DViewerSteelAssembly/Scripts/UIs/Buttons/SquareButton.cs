@@ -1,4 +1,5 @@
 using System;
+using ThreeDViewerSteelAssembly.UIs.Elements;
 using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
@@ -14,15 +15,17 @@ namespace ThreeDViewerSteelAssembly.UIs.Buttons
         public bool CanInteract { get => _canInteract; }
         private SendReceiveEventSO _onButtonClickAction;
         private Action<SquareButton> _onClicked;
+        private SideBar _subMenuPrefab;
+        private SideBar _subMenuInstance;
 
 
-
-        internal void Init(string buttonName, Sprite buttonImage, SendReceiveEventSO onButtonClickAction, bool isInteractable, Action<SquareButton> onClicked)
+        internal void Init(string buttonName, Sprite buttonImage, SendReceiveEventSO onButtonClickAction, bool isInteractable, Action<SquareButton> onClicked, SideBar subMenuPrefab)
         {
             _buttonName.text = buttonName;
             _buttonImage.sprite = buttonImage;
             _onButtonClickAction = onButtonClickAction;
             _onClicked = onClicked;
+            _subMenuPrefab = subMenuPrefab;
             _buttonElement.onClick.AddListener(OnButtonClicked);
             SetInteractable(isInteractable);
             _canInteract = isInteractable;
@@ -31,7 +34,21 @@ namespace ThreeDViewerSteelAssembly.UIs.Buttons
         private void OnButtonClicked()
         {
             _onClicked?.Invoke(this);
-            _onButtonClickAction.RaiseEvent();
+            _onButtonClickAction?.RaiseEvent();
+
+            if (_subMenuPrefab == null)
+            {
+                return;
+            }
+
+            if (_subMenuInstance == null)
+            {
+                _subMenuInstance = Instantiate(_subMenuPrefab, transform);
+            }
+            else
+            {
+                _subMenuInstance.gameObject.SetActive(true);
+            }
         }
 
         internal void SetInteractable(bool isInteractable)

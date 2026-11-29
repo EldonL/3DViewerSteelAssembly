@@ -1,5 +1,6 @@
 using UnityEngine;
 using UnityEngine.Events;
+using ThreeDViewerSteelAssembly.UIs.Elements;
 
 [CreateAssetMenu(menuName = "Button/ButtonSO", fileName = "ButtonSO")]
 public class ButtonSO : ScriptableObject
@@ -14,5 +15,8 @@ public class ButtonSO : ScriptableObject
 
     [SerializeField] private bool _isInteractable;
     public bool IsInteractable { get => _isInteractable; }
+
+    [SerializeField] private SideBar _subMenu;
+    public SideBar SubMenu { get => _subMenu; }
 
 }

@@ -22,6 +22,8 @@ GameObject:
   - component: {fileID: 1569596726495595056}
   - component: {fileID: 5527802768475557969}
   - component: {fileID: 4328700082727464244}
+  - component: {fileID: 6978861729876072314}
+  - component: {fileID: 5613528230607951600}
   m_Layer: 5
   m_Name: MainSceneController
   m_TagString: Untagged
@@ -382,6 +384,64 @@ MonoBehaviour:
         m_TargetAssemblyTypeName: ThreeDViewerSteelAssembly.SceneControllers.MainSceneController,
           Assembly-CSharp
         m_MethodName: PresetTopView
+        m_Mode: 1
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
+--- !u!114 &6978861729876072314
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4918561225164264583}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 65e8fc9c056279044959d67ca92f6a43, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  sendReceiveEventSO: {fileID: 11400000, guid: a8bb399bda1a51f4c96d53bc98efcf1f, type: 2}
+  response:
+    m_PersistentCalls:
+      m_Calls:
+      - m_Target: {fileID: 2228979194882177998}
+        m_TargetAssemblyTypeName: ThreeDViewerSteelAssembly.SceneControllers.MainSceneController,
+          Assembly-CSharp
+        m_MethodName: PresetSideView
+        m_Mode: 1
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
+--- !u!114 &5613528230607951600
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4918561225164264583}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 65e8fc9c056279044959d67ca92f6a43, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  sendReceiveEventSO: {fileID: 11400000, guid: 44af133a188ba0d448b9630fd3988de7, type: 2}
+  response:
+    m_PersistentCalls:
+      m_Calls:
+      - m_Target: {fileID: 2228979194882177998}
+        m_TargetAssemblyTypeName: ThreeDViewerSteelAssembly.SceneControllers.MainSceneController,
+          Assembly-CSharp
+        m_MethodName: PresetDiagonalView
         m_Mode: 1
         m_Arguments:
           m_ObjectArgument: {fileID: 0}

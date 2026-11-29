@@ -25,7 +25,8 @@ namespace ThreeDViewerSteelAssembly.SceneControllers
         [SerializeField] private GameObject _selectedModel;
         private Vector3 _selectedModelStartPosition;
         private Quaternion _selectedModelStartRotation;
-        [SerializeField] private GameObject _pivot; 
+        [SerializeField] private GameObject _pivot;
+        private Vector3 _pivotStartPosition;
 
         protected override void Start()
         {
@@ -33,9 +34,10 @@ namespace ThreeDViewerSteelAssembly.SceneControllers
             _mainView = ShowView(ViewType.mainView) as MainView;
             _mainView.HideMeasureBar();
             _cameraStartPosition = _camera.transform.position;
-            Top();//set as top view by default first
             _selectedModelStartPosition = _selectedModel.transform.position;
             _selectedModelStartRotation = _selectedModel.transform.rotation;
+            _pivotStartPosition = _pivot.transform.position;
+            Diagonal();
         }
         
         private void Update()
@@ -131,7 +133,7 @@ namespace ThreeDViewerSteelAssembly.SceneControllers
 
         public void PresetTopView()
         {
-            Reset();
+            ResetToStartPositionAndRotationZero();     
             Top();
         }
 
@@ -142,7 +144,7 @@ namespace ThreeDViewerSteelAssembly.SceneControllers
 
         public void PresetSideView()
         {
-            Reset();
+            ResetToStartPositionAndRotationZero();
             Side();
         }
 
@@ -153,7 +155,7 @@ namespace ThreeDViewerSteelAssembly.SceneControllers
 
         public void PresetDiagonalView()
         {
-            Reset();
+            ResetToStartPositionAndRotationZero();
             Diagonal();
         }
         
@@ -183,8 +185,18 @@ namespace ThreeDViewerSteelAssembly.SceneControllers
         private void Reset()
         {
             _camera.transform.position = _cameraStartPosition;
+            _pivotStartPosition = _pivot.transform.position;
             _selectedModel.transform.position = _selectedModelStartPosition;
             _selectedModel.transform.rotation = _selectedModelStartRotation;
+            Diagonal();
+        }
+
+        private void ResetToStartPositionAndRotationZero()
+        {
+            _camera.transform.position = _cameraStartPosition;
+            _pivotStartPosition = _pivot.transform.position;
+            _selectedModel.transform.position = _selectedModelStartPosition;
+            _selectedModel.transform.rotation = Quaternion.identity;
         }
         
 
