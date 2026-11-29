@@ -33,6 +33,7 @@ namespace ThreeDViewerSteelAssembly.SceneControllers
             _mainView = ShowView(ViewType.mainView) as MainView;
             _mainView.HideMeasureBar();
             _cameraStartPosition = _camera.transform.position;
+            Top();//set as top view by default first
             _selectedModelStartPosition = _selectedModel.transform.position;
             _selectedModelStartRotation = _selectedModel.transform.rotation;
         }
@@ -128,20 +129,40 @@ namespace ThreeDViewerSteelAssembly.SceneControllers
             _selectedModel.transform.RotateAround(_pivot.transform.position, axis, angle);
         }
 
-        private void PresetTopView()
+        public void PresetTopView()
         {
-
+            Reset();
+            Top();
         }
 
-        private void PresetSideView()
+        private void Top()
         {
+            RotateObjectAroundCurrentPivot(Vector3.right, -90);
+        }
 
+        public void PresetSideView()
+        {
+            Reset();
+            Side();
+        }
+
+        private void Side()
+        {
+           RotateObjectAroundCurrentPivot(Vector3.right, 0f);//I would have thought it was Vector3.up for side view, but in 03_side_view.png, it looks like Vector3.right 0f so I've set it to that.             
+        }
+
+        public void PresetDiagonalView()
+        {
+            Reset();
+            Diagonal();
         }
         
-        private void PresetDiagonalView()
+        private void Diagonal()
         {
-            
+            RotateObjectAroundCurrentPivot(Vector3.up, 45f);
+            RotateObjectAroundCurrentPivot(Vector3.right, -30f);
         }
+
 
         private void Zoom()
         {
@@ -155,6 +176,11 @@ namespace ThreeDViewerSteelAssembly.SceneControllers
         }
 
         public void OnResetPressed()
+        {
+            Reset();
+        }
+
+        private void Reset()
         {
             _camera.transform.position = _cameraStartPosition;
             _selectedModel.transform.position = _selectedModelStartPosition;
