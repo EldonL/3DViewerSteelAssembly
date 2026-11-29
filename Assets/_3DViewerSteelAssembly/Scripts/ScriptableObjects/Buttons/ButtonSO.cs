@@ -17,6 +17,8 @@ public class ButtonSO : ScriptableObject
 
     [SerializeField] private bool _isInteractable;
     public bool IsInteractable { get => _isInteractable; }
+    [SerializeField] private bool _isActiveOnStart = true;
+    public bool IsActiveOnStart { get => _isActiveOnStart; }
 
     [SerializeField] private SideBar _subMenu;
     public SideBar SubMenu { get => _subMenu; }

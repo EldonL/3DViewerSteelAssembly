@@ -20,7 +20,7 @@ namespace ThreeDViewerSteelAssembly.UIs.Buttons
         private SideBar _subMenuPrefab;
         private SideBar _subMenuInstance;
 
-        internal void Init(int buttonId,string buttonName, Sprite buttonImage, SendReceiveEventSO onButtonClickAction, bool isInteractable, Action<SquareButton> onClicked, SideBar subMenuPrefab)
+        internal void Init(int buttonId,string buttonName, Sprite buttonImage, SendReceiveEventSO onButtonClickAction, bool isInteractable,bool isActiveOnStart, Action<SquareButton> onClicked, SideBar subMenuPrefab)
         {
             _buttonId = buttonId;
             _buttonName.text = buttonName;
@@ -29,6 +29,7 @@ namespace ThreeDViewerSteelAssembly.UIs.Buttons
             _onClicked = onClicked;
             _subMenuPrefab = subMenuPrefab;
             _buttonElement.onClick.AddListener(OnButtonClicked);
+            gameObject.SetActive(isActiveOnStart);
 
 
             SetInteractable(isInteractable);

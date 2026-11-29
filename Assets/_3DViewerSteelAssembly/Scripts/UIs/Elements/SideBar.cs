@@ -25,7 +25,7 @@ namespace ThreeDViewerSteelAssembly.UIs.Elements
             foreach (var b in ButtonSOList.ButtonSOs)
             {
                 var result = Instantiate(_squareButtonPrefab, _container);
-                result.Init(b.ButtonId, b.ButtonName, b.ButtonSprite, b.OnButtonClickAction, b.IsInteractable, HandleSquareButtonClicked, b.SubMenu);
+                result.Init(b.ButtonId, b.ButtonName, b.ButtonSprite, b.OnButtonClickAction, b.IsInteractable,b.IsActiveOnStart, HandleSquareButtonClicked, b.SubMenu);
                 SquareButtonPrefabs.Add(result);
             }
         }
