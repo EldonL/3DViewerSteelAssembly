@@ -18,16 +18,23 @@ namespace ThreeDViewerSteelAssembly.SceneControllers
         [SerializeField] private Camera _camera;
         private float _moveSpeed = 0.1f;
         private float _zoomSpeed = 0.01f;
+        private float _rotationSpeed = 0.2f;
         private ActiveModelNavigation _activeModelNavigation = ActiveModelNavigation.None;
         private Vector2 _lastMousePos;
-        private Vector3 _cameraStartTransform; 
+        private Vector3 _cameraStartPosition;
+        [SerializeField] private GameObject _selectedModel;
+        private Vector3 _selectedModelStartPosition;
+        private Quaternion _selectedModelStartRotation;
+        [SerializeField] private GameObject _pivot; 
 
         protected override void Start()
         {
             base.Start();
             _mainView = ShowView(ViewType.mainView) as MainView;
             _mainView.HideMeasureBar();
-            _cameraStartTransform = _camera.transform.position;
+            _cameraStartPosition = _camera.transform.position;
+            _selectedModelStartPosition = _selectedModel.transform.position;
+            _selectedModelStartRotation = _selectedModel.transform.rotation;
         }
         
         private void Update()
@@ -88,6 +95,37 @@ namespace ThreeDViewerSteelAssembly.SceneControllers
             {
                 return;
             }
+            var currentMousePos = Mouse.current.position.ReadValue();
+            if (!Mouse.current.leftButton.isPressed)
+            {
+                _lastMousePos = currentMousePos;
+                return;
+            }
+
+            var delta = currentMousePos - _lastMousePos;
+            RotateObjectAroundCurrentPivot(Vector3.up, delta.x * _rotationSpeed);
+            RotateObjectAroundCurrentPivot(Vector3.right, -delta.y * _rotationSpeed);
+            _lastMousePos = currentMousePos;
+        }
+
+        public void RotateObjectAlongYAxis()
+        {
+            RotateObjectAroundCurrentPivot(Vector3.forward, 90);
+        }
+        public void RotateObjectAlongXAxis()
+        {
+            RotateObjectAroundCurrentPivot(Vector3.right, 90);
+        }
+
+        public void RotateObjectAlongZAxis()
+        {
+            RotateObjectAroundCurrentPivot(Vector3.up, 180);
+        }     
+
+
+        private void RotateObjectAroundCurrentPivot(Vector3 axis, float angle)
+        {
+            _selectedModel.transform.RotateAround(_pivot.transform.position, axis, angle);
         }
 
         private void Zoom()
@@ -103,11 +141,15 @@ namespace ThreeDViewerSteelAssembly.SceneControllers
             _camera.transform.position += _camera.transform.forward * scroll * _zoomSpeed;
 
         }
-        
+
         public void OnResetPressed()
         {
-            _camera.transform.position = _cameraStartTransform;
+            _camera.transform.position = _cameraStartPosition;
+            _selectedModel.transform.position = _selectedModelStartPosition;
+            _selectedModel.transform.rotation = _selectedModelStartRotation;
         }
+        
+
     }
 
 }
