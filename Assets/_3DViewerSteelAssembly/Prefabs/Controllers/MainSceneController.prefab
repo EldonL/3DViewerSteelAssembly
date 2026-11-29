@@ -69,6 +69,7 @@ MonoBehaviour:
   _camera: {fileID: 0}
   _selectedModel: {fileID: 0}
   _pivot: {fileID: 0}
+  _lineLabelWithDistancePrefab: {fileID: 4848540023107768475, guid: 4f2e5880fcc9e0045a7e6b7a3bc295c8, type: 3}
 --- !u!223 &6761832783750931718
 Canvas:
   m_ObjectHideFlags: 0

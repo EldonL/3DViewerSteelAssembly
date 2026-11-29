@@ -30,6 +30,7 @@ namespace ThreeDViewerSteelAssembly.SceneControllers
         private Vector3 _pivotStartPosition;
         private readonly RaycastHit[] _pivotRaycastHits = new RaycastHit[32];
         private bool _isRotatingDrag;
+        [SerializeField] private LineLabelWithDistance _lineLabelWithDistancePrefab; 
 
         protected override void Start()
         {
@@ -77,6 +78,7 @@ namespace ThreeDViewerSteelAssembly.SceneControllers
         public void OnMovePressed()
         {
             _activeModelNavigation = ActiveModelNavigation.Move;
+
         }
         private void Move()
         {
@@ -155,6 +157,7 @@ namespace ThreeDViewerSteelAssembly.SceneControllers
             if (foundModelHit)
             {
                 _pivot.transform.position = closestHit.point;
+
             }
         }
 
