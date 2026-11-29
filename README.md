@@ -10,12 +10,28 @@
     1. Views: This lets the controller know which view is available and lets me know immediately if I didn't add the View. 
     2. Events: This decouples script dependenices. I can receive events anywhere by adding ReceiveEvent component
     3. Buttons: There were so many buttons but with the same setup (text and image OR just image in horizontal or vertical layout). So I figured might as well setup a system I imagine this as the "backend" and the prefab as the client side. If content team wants to reorganize the order of the buttons,remove/add buttons,change button name or change button image, they can choose to do so from the scriptable object without ever affecting the client side. 
+    4. The sidebars are in Elements. There were many sidebars (toolrail, the measure bar on the right, the top bars, bottom bars (rotation and move/rotate)) So Each of them are a sidebar and they will spawn the buttons based on what is defined in ButtonListSO. And each ButtonSO has an event, sprite or name attached. So buttons don't have name just the sprite like reset or preset
 
 #  Your approach to the automatic pivot and to snapping, and the cases where each still gives a poor result
+
+## Automatic pivot
+I attached mesh colliders to all the child gameobjects of B1007 (aka selected model). 
+Then using a raycast from the camera's center view, it will hit the selected model. I am making an assumption that only the selected model exist in the scene so I am not considering other colliders. This is checked at the start (assumption that the selected model begins in the middle from the top view) so this satisfies "At the start, the pivot is at the centre of the model."
+
+Then checking all the raycasthits in the array, I check which one is the closest and assign the pivot's position to that point So this satisfies "The model must not move on screen when the pivot changes."
+The pivot only appears when user rotates and the pivot's scale is updated so that it appears as it is the same size even if user zoomes in. This satisfies "A small marker shows the pivot while the user rotates."
+
+Poor results: For "The pivot is always near the centre of the view" if the selected model is slightly out of view, say only 1/3 is viewable from the camera, then the pivot will go to the nearest hit point so the pivot will not be in the center of the view but the closest hit point that the camera sees. 
+
+## Snapping
+
+
+
+## Snapping
 
 # What is unfinished
 
 # The AI Tools you used
 - Chatgpt
-  1. Generated the icons in Assets\_3DViewerSteelAssembly\Sprites\ButtonIcons
+  1. Generated the icons in Assets\ _3DViewerSteelAssembly\Sprites\ButtonIcons
 - Git Copilot 
