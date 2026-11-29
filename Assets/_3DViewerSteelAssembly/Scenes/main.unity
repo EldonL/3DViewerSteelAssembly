@@ -198,6 +198,10 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 0}
     m_Modifications:
+    - target: {fileID: 417587295661724774, guid: 129728167281e2a47a17d8b42dc4d861, type: 3}
+      propertyPath: m_Materials.Array.data[0]
+      value: 
+      objectReference: {fileID: 2100000, guid: 9043e339a1f8260459c576e8405dd2cf, type: 2}
     - target: {fileID: 1402575933200038494, guid: 129728167281e2a47a17d8b42dc4d861, type: 3}
       propertyPath: m_Name
       value: B1007
@@ -242,6 +246,30 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 2863938162971319660, guid: 129728167281e2a47a17d8b42dc4d861, type: 3}
+      propertyPath: m_Materials.Array.data[0]
+      value: 
+      objectReference: {fileID: 2100000, guid: 9043e339a1f8260459c576e8405dd2cf, type: 2}
+    - target: {fileID: 3846894686457192503, guid: 129728167281e2a47a17d8b42dc4d861, type: 3}
+      propertyPath: m_Materials.Array.data[0]
+      value: 
+      objectReference: {fileID: 2100000, guid: 9043e339a1f8260459c576e8405dd2cf, type: 2}
+    - target: {fileID: 4781907729180294602, guid: 129728167281e2a47a17d8b42dc4d861, type: 3}
+      propertyPath: m_Materials.Array.data[0]
+      value: 
+      objectReference: {fileID: 2100000, guid: 9043e339a1f8260459c576e8405dd2cf, type: 2}
+    - target: {fileID: 5499404946725719720, guid: 129728167281e2a47a17d8b42dc4d861, type: 3}
+      propertyPath: m_IsActive
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 5867767796243387785, guid: 129728167281e2a47a17d8b42dc4d861, type: 3}
+      propertyPath: m_Materials.Array.data[0]
+      value: 
+      objectReference: {fileID: 2100000, guid: 52458ed4812e5ac489a8757797c18080, type: 2}
+    - target: {fileID: 7112422449081745184, guid: 129728167281e2a47a17d8b42dc4d861, type: 3}
+      propertyPath: m_Materials.Array.data[0]
+      value: 
+      objectReference: {fileID: 2100000, guid: 9043e339a1f8260459c576e8405dd2cf, type: 2}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
