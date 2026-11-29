@@ -16,6 +16,7 @@ namespace ThreeDViewerSteelAssembly.SceneControllers
             Rotate
         }
         [SerializeField] private Camera _camera;
+        [SerializeField] private float _pivotScreenSize = 20f;
         private float _moveSpeed = 0.1f;
         private float _zoomSpeed = 0.01f;
         private float _rotationSpeed = 0.2f;
@@ -53,6 +54,8 @@ namespace ThreeDViewerSteelAssembly.SceneControllers
             {
                 UpdatePivotFromViewCenter();
             }
+
+
         }
 
         public void OnOpenConfirmView()
@@ -123,7 +126,7 @@ namespace ThreeDViewerSteelAssembly.SceneControllers
                 _isRotatingDrag = true;
                 _pivot.SetActive(true);
             }
-
+            UpdatePivotScaleSoItAppearsTheSameSizeEvenWhenZoomed();
             var delta = currentMousePos - _lastMousePos;
             RotateObjectAroundCurrentPivot(Vector3.up, delta.x * _rotationSpeed);
             RotateObjectAroundCurrentPivot(Vector3.right, -delta.y * _rotationSpeed);
@@ -153,6 +156,18 @@ namespace ThreeDViewerSteelAssembly.SceneControllers
             {
                 _pivot.transform.position = closestHit.point;
             }
+        }
+
+        private void UpdatePivotScaleSoItAppearsTheSameSizeEvenWhenZoomed()
+        {
+            float worldDiameter;
+
+            var distance = Vector3.Distance(_camera.transform.position, _pivot.transform.position);
+            var verticalWorldHeight = 2f * distance * Mathf.Tan(_camera.fieldOfView * 0.5f * Mathf.Deg2Rad);
+            worldDiameter = verticalWorldHeight * _pivotScreenSize / Screen.height;
+
+
+            _pivot.transform.localScale = Vector3.one * worldDiameter;
         }
 
         public void RotateObjectAlongYAxis()
