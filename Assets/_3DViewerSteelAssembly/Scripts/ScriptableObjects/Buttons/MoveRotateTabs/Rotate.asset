@@ -12,7 +12,9 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 4afdaaeb4c3d90b4a9aaa6348357ef8b, type: 3}
   m_Name: Rotate
   m_EditorClassIdentifier: 
+  _buttonId: 21
   _buttonName: Rotate
   _buttonSprite: {fileID: 21300000, guid: 972999011b764e5448972e92dbd832b1, type: 3}
   _onButtonClickAction: {fileID: 11400000, guid: b1af45a5f6006d74fa77638160e486f9, type: 2}
   _isInteractable: 1
+  _subMenu: {fileID: 0}

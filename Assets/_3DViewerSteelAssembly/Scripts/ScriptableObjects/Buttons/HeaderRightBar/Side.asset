@@ -12,6 +12,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 4afdaaeb4c3d90b4a9aaa6348357ef8b, type: 3}
   m_Name: Side
   m_EditorClassIdentifier: 
+  _buttonId: 8
   _buttonName: 
   _buttonSprite: {fileID: 21300000, guid: 4c4893b5a4fef20489595847fab761aa, type: 3}
   _onButtonClickAction: {fileID: 11400000, guid: a8bb399bda1a51f4c96d53bc98efcf1f, type: 2}

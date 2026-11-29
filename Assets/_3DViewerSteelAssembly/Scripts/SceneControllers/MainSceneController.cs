@@ -38,6 +38,7 @@ namespace ThreeDViewerSteelAssembly.SceneControllers
             _selectedModelStartRotation = _selectedModel.transform.rotation;
             _pivotStartPosition = _pivot.transform.position;
             Diagonal();
+
         }
         
         private void Update()
@@ -185,7 +186,7 @@ namespace ThreeDViewerSteelAssembly.SceneControllers
         private void Reset()
         {
             _camera.transform.position = _cameraStartPosition;
-            _pivotStartPosition = _pivot.transform.position;
+            _pivot.transform.position = _pivotStartPosition;
             _selectedModel.transform.position = _selectedModelStartPosition;
             _selectedModel.transform.rotation = _selectedModelStartRotation;
             Diagonal();
@@ -194,7 +195,7 @@ namespace ThreeDViewerSteelAssembly.SceneControllers
         private void ResetToStartPositionAndRotationZero()
         {
             _camera.transform.position = _cameraStartPosition;
-            _pivotStartPosition = _pivot.transform.position;
+            _pivot.transform.position = _pivotStartPosition;
             _selectedModel.transform.position = _selectedModelStartPosition;
             _selectedModel.transform.rotation = Quaternion.identity;
         }

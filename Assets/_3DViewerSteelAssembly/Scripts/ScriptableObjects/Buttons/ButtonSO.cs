@@ -5,6 +5,8 @@ using ThreeDViewerSteelAssembly.UIs.Elements;
 [CreateAssetMenu(menuName = "Button/ButtonSO", fileName = "ButtonSO")]
 public class ButtonSO : ScriptableObject
 {
+    [SerializeField] private int _buttonId; 
+    public int ButtonId { get => _buttonId;  }
     [SerializeField] private string _buttonName;
     public string ButtonName { get => _buttonName; }
     [SerializeField] private Sprite _buttonSprite; 

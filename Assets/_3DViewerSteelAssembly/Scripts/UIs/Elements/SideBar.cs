@@ -8,11 +8,12 @@ namespace ThreeDViewerSteelAssembly.UIs.Elements
 {
     public abstract class SideBar : MonoBehaviour
     {
+
         [SerializeField] private Transform container;
         [SerializeField] private SquareButton _squareButtonPrefab;
         [SerializeField] private ButtonListSO buttonListSO;
         [SerializeField] private bool _isAllowEnableDisableButton;//should be true for tools rail, MoveRotate bar. false for top right (e.g reset) and rotate (bottom center) because those can be clicked multiple times
-        private List<SquareButton> SquareButtonPrefabs = new List<SquareButton>(); 
+        protected List<SquareButton> SquareButtonPrefabs = new List<SquareButton>(); 
 
 
 
@@ -25,7 +26,7 @@ namespace ThreeDViewerSteelAssembly.UIs.Elements
             foreach (var b in buttonListSO.ButtonSOs)
             {
                 var result = Instantiate(_squareButtonPrefab, container);
-                result.Init(b.ButtonName, b.ButtonSprite, b.OnButtonClickAction, b.IsInteractable, EnableDisableButton, b.SubMenu);
+                result.Init(b.ButtonId,b.ButtonName, b.ButtonSprite, b.OnButtonClickAction, b.IsInteractable, EnableDisableButton, b.SubMenu);
                 SquareButtonPrefabs.Add(result);
             }
         }

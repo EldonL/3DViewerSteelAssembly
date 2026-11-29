@@ -99,6 +99,9 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: 6486896022425764299, guid: 8126ad69b4fe4564a9f8bdb7c9621093, type: 3}
       insertIndex: -1
       addedObject: {fileID: 2654483085624280490}
+    - targetCorrespondingSourceObject: {fileID: 6486896022425764299, guid: 8126ad69b4fe4564a9f8bdb7c9621093, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 2197337140358574586}
   m_SourcePrefab: {fileID: 100100000, guid: 8126ad69b4fe4564a9f8bdb7c9621093, type: 3}
 --- !u!1 &4704374301329569028 stripped
 GameObject:
@@ -121,6 +124,37 @@ MonoBehaviour:
   _squareButtonPrefab: {fileID: 8889032159102425111, guid: 868c0e648a9ae504bafd14bbced101ea, type: 3}
   buttonListSO: {fileID: 11400000, guid: e16d8e50a726fd2419d306fc9c1b74b1, type: 2}
   _isAllowEnableDisableButton: 0
+--- !u!114 &2197337140358574586
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4704374301329569028}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 1bc8d3556066f9747b87bd8973870049, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  sendReceiveIntEventSO: {fileID: 11400000, guid: f910dadc87a5a2d459ebbfd2163312ce, type: 2}
+  _isRequireValue: 0
+  requiredValue: 0
+  response:
+    m_PersistentCalls:
+      m_Calls:
+      - m_Target: {fileID: 2654483085624280490}
+        m_TargetAssemblyTypeName: ThreeDViewerSteelAssembly.UIs.Elements.PresetsBar,
+          Assembly-CSharp
+        m_MethodName: DisableSelectedPresetViewButton
+        m_Mode: 0
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
 --- !u!224 &5307863478858057349 stripped
 RectTransform:
   m_CorrespondingSourceObject: {fileID: 5973479163862331978, guid: 8126ad69b4fe4564a9f8bdb7c9621093, type: 3}

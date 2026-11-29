@@ -164,6 +164,7 @@ MonoBehaviour:
   _buttonName: {fileID: 3526624426076006392}
   _buttonImage: {fileID: 2109173608704193018}
   _buttonElement: {fileID: 8067857965783657323}
+  _onSetPresetButtonId: {fileID: 11400000, guid: f910dadc87a5a2d459ebbfd2163312ce, type: 2}
 --- !u!1 &8499000966200074120
 GameObject:
   m_ObjectHideFlags: 0

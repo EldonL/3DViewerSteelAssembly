@@ -12,7 +12,9 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 4afdaaeb4c3d90b4a9aaa6348357ef8b, type: 3}
   m_Name: 180Z
   m_EditorClassIdentifier: 
+  _buttonId: 24
   _buttonName: "180\xB0Z"
   _buttonSprite: {fileID: 21300000, guid: d9a01d08dc50f3d4c9c257302d7bb77b, type: 3}
   _onButtonClickAction: {fileID: 11400000, guid: e674fd8080369e6419a6b579f539b15f, type: 2}
   _isInteractable: 1
+  _subMenu: {fileID: 0}

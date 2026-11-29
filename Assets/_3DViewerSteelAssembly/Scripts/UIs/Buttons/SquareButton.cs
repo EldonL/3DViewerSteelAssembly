@@ -8,6 +8,8 @@ namespace ThreeDViewerSteelAssembly.UIs.Buttons
 {
     public class SquareButton : MonoBehaviour
     {
+        private int _buttonId; 
+        public int ButtonId{ get => _buttonId; }
         [SerializeField] private TextMeshProUGUI _buttonName;
         [SerializeField] private Image _buttonImage;
         [SerializeField] private Button _buttonElement;
@@ -18,9 +20,10 @@ namespace ThreeDViewerSteelAssembly.UIs.Buttons
         private SideBar _subMenuPrefab;
         private SideBar _subMenuInstance;
 
-
-        internal void Init(string buttonName, Sprite buttonImage, SendReceiveEventSO onButtonClickAction, bool isInteractable, Action<SquareButton> onClicked, SideBar subMenuPrefab)
+        [SerializeField] private SendReceiveIntEventSO _onSetPresetButtonId;
+        internal void Init(int buttonId,string buttonName, Sprite buttonImage, SendReceiveEventSO onButtonClickAction, bool isInteractable, Action<SquareButton> onClicked, SideBar subMenuPrefab)
         {
+            _buttonId = buttonId;
             _buttonName.text = buttonName;
             _buttonImage.sprite = buttonImage;
             _onButtonClickAction = onButtonClickAction;
@@ -37,6 +40,7 @@ namespace ThreeDViewerSteelAssembly.UIs.Buttons
         {
             _onClicked?.Invoke(this);
             _onButtonClickAction?.RaiseEvent();
+            _onSetPresetButtonId.RaiseEvent(ButtonId);
 
             if (_subMenuPrefab == null)
             {
