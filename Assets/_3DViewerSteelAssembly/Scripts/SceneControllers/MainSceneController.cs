@@ -16,7 +16,7 @@ namespace ThreeDViewerSteelAssembly.SceneControllers
             Rotate
         }
         [SerializeField] private Camera _camera;
-        [SerializeField] private float _pivotScreenSize = 20f;
+        private float _pivotScreenSize = 10f;
         private float _moveSpeed = 0.1f;
         private float _zoomSpeed = 0.01f;
         private float _rotationSpeed = 0.2f;
