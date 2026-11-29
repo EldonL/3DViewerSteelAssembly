@@ -120,7 +120,7 @@ namespace ThreeDViewerSteelAssembly.SceneControllers
         public void RotateObjectAlongZAxis()
         {
             RotateObjectAroundCurrentPivot(Vector3.up, 180);
-        }     
+        }
 
 
         private void RotateObjectAroundCurrentPivot(Vector3 axis, float angle)
@@ -128,15 +128,27 @@ namespace ThreeDViewerSteelAssembly.SceneControllers
             _selectedModel.transform.RotateAround(_pivot.transform.position, axis, angle);
         }
 
+        private void PresetTopView()
+        {
+
+        }
+
+        private void PresetSideView()
+        {
+
+        }
+        
+        private void PresetDiagonalView()
+        {
+            
+        }
+
         private void Zoom()
         {
             var mouse = Mouse.current;
 
             float scroll = mouse.scroll.ReadValue().y;
-            if (Mathf.Approximately(scroll, 0f))
-            {
-                return;
-            }
+
 
             _camera.transform.position += _camera.transform.forward * scroll * _zoomSpeed;
 
