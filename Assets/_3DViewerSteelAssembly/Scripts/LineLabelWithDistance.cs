@@ -10,9 +10,9 @@ namespace ThreeDViewerSteelAssembly
         [SerializeField] private LineRenderer _line;
         [SerializeField] private TextMeshProUGUI _label;
         [SerializeField] private Transform _labelRoot;
-        [SerializeField] private float _pointSizePixels = 10f;
-        [SerializeField] private float _lineWidthPixels = 2f;
-        [SerializeField] private float _labelHeightPixels = 24f;
+        private float _pointSizePixels = 10f;
+        private float _lineWidthPixels = 2f;
+        private float _labelHeightPixels = 24f;
 
         private Camera _camera;
 
