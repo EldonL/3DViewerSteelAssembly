@@ -49,3 +49,6 @@ I created 3 enums for MeasurementSnapType - Surface, Edge Corner. When checking 
 - Chatgpt
   1. Generated the icons in Assets\ _3DViewerSteelAssembly\Sprites\ButtonIcons
 - Git Copilot 
+
+# Results
+1. ![Build the veiwer screen and Measure panel. ](ImageResults/test.gif "Test Animation")
