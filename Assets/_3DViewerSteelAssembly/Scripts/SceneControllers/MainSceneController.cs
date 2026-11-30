@@ -49,6 +49,7 @@ namespace ThreeDViewerSteelAssembly.SceneControllers
         private List<Vector3> _corners = new();
         private const float CornerPositionTolerance = 0.0001f;
         private const float CornerStraightnessAngle = 15f;
+        private const float CornerSnapRadiusPixels = 12f;
         private List<Edge> _edges = new();
         [System.Serializable]
         public class Edge
@@ -306,14 +307,12 @@ namespace ThreeDViewerSteelAssembly.SceneControllers
                 _measurementDragStartPosition = screenPosition;
                 if (_isMeasuringDrag)
                 {
-                    _firstMeasurementPointLocal = _selectedModel.transform.InverseTransformPoint(firstHit.point);
+                    var firstPoint = GetCornerSnappedPoint(screenPosition, firstHit);
+                    _firstMeasurementPointLocal = _selectedModel.transform.InverseTransformPoint(firstPoint);
                 }
             }
 
-            if (_isMeasuringDrag &&
-                mouse.leftButton.isPressed &&
-                (screenPosition - _measurementDragStartPosition).sqrMagnitude >=
-                MeasurementDragThreshold * MeasurementDragThreshold)
+            if (_isMeasuringDrag && mouse.leftButton.isPressed && (screenPosition - _measurementDragStartPosition).sqrMagnitude >= MeasurementDragThreshold * MeasurementDragThreshold)
             {
                 _hasMeasurementDragMoved = true;
             }
@@ -336,7 +335,7 @@ namespace ThreeDViewerSteelAssembly.SceneControllers
             }
 
             var firstMeasurementPoint = _selectedModel.transform.TransformPoint(_firstMeasurementPointLocal);
-            var secondMeasurementPoint = hit.point;
+            var secondMeasurementPoint = GetCornerSnappedPoint(screenPosition, hit);
             var distanceInMillimeters = Mathf.RoundToInt(Vector3.Distance(firstMeasurementPoint, secondMeasurementPoint) * 1000f);
             var measurement = Instantiate(_lineLabelWithDistancePrefab, _selectedModel.transform);
             var measurementPosition = (firstMeasurementPoint + secondMeasurementPoint) * 0.5f;
@@ -413,6 +412,34 @@ namespace ThreeDViewerSteelAssembly.SceneControllers
             }
 
             directions.Add(direction);
+        }
+
+        private Vector3 GetCornerSnappedPoint(Vector2 screenCursorPosition, RaycastHit hitSurface)
+        {
+            var bestPoint = hitSurface.point;
+            var bestDistance = CornerSnapRadiusPixels * CornerSnapRadiusPixels;
+
+            foreach (var cornerLocal in _corners)
+            {
+                var cornerWorld = _selectedModel.transform.TransformPoint(cornerLocal);
+                var cornerScreen = _camera.WorldToScreenPoint(cornerWorld);
+
+                if (cornerScreen.z <= 0f)
+                {
+                    continue;
+                }
+
+                var screenDelta = new Vector2(cornerScreen.x, cornerScreen.y) - screenCursorPosition;
+                var distance = screenDelta.sqrMagnitude;
+
+                if (distance < bestDistance)
+                {
+                    bestDistance = distance;
+                    bestPoint = cornerWorld;
+                }
+            }
+
+            return bestPoint;
         }
 
         private void SetEdgeInformationFromSelectedModel()
