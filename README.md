@@ -38,8 +38,8 @@ Poor results:
 Since I gave arbitrary numbers, sometimes when it looks likes it should snap to the corner or edge, sometimes it may go to the surface instead.
 
 # What is unfinished
-Optional: A marker that follows the pointer
-Adding a grid in the background as shown in the designs
+1. Optional: A marker that follows the pointer
+2. Adding a grid in the background as shown in the designs
 
 # The AI Tools you used
 - Chatgpt
