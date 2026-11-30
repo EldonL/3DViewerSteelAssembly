@@ -38,8 +38,10 @@ namespace ThreeDViewerSteelAssembly.SceneControllers
         private bool _isRotatingDrag;
         [SerializeField] private LineLabelWithDistance _lineLabelWithDistancePrefab;
         private MeasureNavigation _measureNavigation = MeasureNavigation.None;
+        private const float MeasurementDragThreshold = 5f;
         private bool _isMeasuringDrag;
-        private bool _hasFirstMeasurementPoint;
+        private bool _hasMeasurementDragMoved;
+        private Vector2 _measurementDragStartPosition;
         private Vector3 _firstMeasurementPointLocal;
 
         protected override void Start()
@@ -74,7 +76,6 @@ namespace ThreeDViewerSteelAssembly.SceneControllers
             _confirmView = ShowView(ViewType.confirmView, null, "Mock UI", "No need to implement as mentioned Unity Developer Technical Test", "Cancel") as ConfirmView;
             _measureNavigation = MeasureNavigation.None;
             _isMeasuringDrag = false;
-            _hasFirstMeasurementPoint = false;
             _mainView.HideMeasureBar();
            
         }
@@ -285,7 +286,21 @@ namespace ThreeDViewerSteelAssembly.SceneControllers
             var screenPosition = mouse.position.ReadValue();
             if (mouse.leftButton.wasPressedThisFrame)
             {
-                _isMeasuringDrag = TryGetSelectedModelHit(screenPosition, out _);
+                _isMeasuringDrag = TryGetSelectedModelHit(screenPosition, out var firstHit);
+                _hasMeasurementDragMoved = false;
+                _measurementDragStartPosition = screenPosition;
+                if (_isMeasuringDrag)
+                {
+                    _firstMeasurementPointLocal = _selectedModel.transform.InverseTransformPoint(firstHit.point);
+                }
+            }
+
+            if (_isMeasuringDrag &&
+                mouse.leftButton.isPressed &&
+                (screenPosition - _measurementDragStartPosition).sqrMagnitude >=
+                MeasurementDragThreshold * MeasurementDragThreshold)
+            {
+                _hasMeasurementDragMoved = true;
             }
 
             if (!mouse.leftButton.wasReleasedThisFrame || !_isMeasuringDrag)
@@ -294,15 +309,14 @@ namespace ThreeDViewerSteelAssembly.SceneControllers
             }
 
             _isMeasuringDrag = false;
-            if (!TryGetSelectedModelHit(screenPosition, out var hit))
+            if (!_hasMeasurementDragMoved)
             {
                 return;
             }
 
-            if (!_hasFirstMeasurementPoint)
+            _hasMeasurementDragMoved = false;
+            if (!TryGetSelectedModelHit(screenPosition, out var hit))
             {
-                _firstMeasurementPointLocal = _selectedModel.transform.InverseTransformPoint(hit.point);
-                _hasFirstMeasurementPoint = true;
                 return;
             }
 
@@ -313,7 +327,6 @@ namespace ThreeDViewerSteelAssembly.SceneControllers
             measurement.transform.position = (firstMeasurementPoint + secondMeasurementPoint) * 0.5f;
             measurement.Init(firstMeasurementPoint,secondMeasurementPoint, distanceInMillimeters.ToString("F2", CultureInfo.InvariantCulture) + " mm");
 
-            _hasFirstMeasurementPoint = false;
         }
 
         private bool TryGetSelectedModelHit(Vector2 screenPosition, out RaycastHit selectedModelHit)
