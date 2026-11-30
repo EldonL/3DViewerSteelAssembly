@@ -52,4 +52,7 @@ I created 3 enums for MeasurementSnapType - Surface, Edge Corner. When checking 
 - Git Copilot 
 
 # Image and GIFS of Results: 
-1. ![Navigation Between Tool](ImageResults/NavigationBetweenTools.gif "Navigation Between Tools")
+**1. Screens: Navigation Between Tools**
+
+   ![Navigation Between Tools](ImageResults/NavigationBetweenTools.gif "Navigation Between Tools")
+
