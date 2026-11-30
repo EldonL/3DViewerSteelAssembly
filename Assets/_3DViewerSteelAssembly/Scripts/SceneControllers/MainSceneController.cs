@@ -342,7 +342,7 @@ namespace ThreeDViewerSteelAssembly.SceneControllers
             var measurementPosition = (firstMeasurementPoint + secondMeasurementPoint) * 0.5f;
             measurement.transform.position = measurementPosition;
             measurement.transform.rotation = Quaternion.LookRotation(measurementPosition - _camera.transform.position, _camera.transform.up);
-            measurement.Init(firstMeasurementPoint, secondMeasurementPoint, distanceInMillimeters.ToString());
+            measurement.Init(firstMeasurementPoint, secondMeasurementPoint, distanceInMillimeters.ToString(), _camera);
 
         }
 

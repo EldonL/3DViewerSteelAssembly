@@ -10,15 +10,47 @@ namespace ThreeDViewerSteelAssembly
         [SerializeField] private LineRenderer _line;
         [SerializeField] private TextMeshProUGUI _label;
         [SerializeField] private Transform _labelRoot;
+        [SerializeField] private float _pointSizePixels = 10f;
+        [SerializeField] private float _lineWidthPixels = 2f;
+        [SerializeField] private float _labelHeightPixels = 24f;
 
-        internal void Init(Vector3 position1, Vector3 position2, string distance)
+        private Camera _camera;
+
+        internal void Init(Vector3 position1, Vector3 position2, string distance, Camera camera)
         {
+            _camera = camera;
             _point1.transform.position = position1;
             _point2.transform.position = position2;
             _label.text = $"{distance} mm";
             _labelRoot.position = (position1 + position2) / 2;
             _line.SetPosition(0, _line.transform.InverseTransformPoint(position1));
             _line.SetPosition(1, _line.transform.InverseTransformPoint(position2));
+            UpdateVisualSize();
+        }
+
+        private void LateUpdate()
+        {
+            UpdateVisualSize();
+        }
+
+        private void UpdateVisualSize()
+        {
+            _point1.transform.localScale = Vector3.one * GetWorldSizeForPixels(_point1.transform.position, _pointSizePixels);
+            _point2.transform.localScale = Vector3.one * GetWorldSizeForPixels(_point2.transform.position, _pointSizePixels);
+
+            var lineMidpoint = (_point1.transform.position + _point2.transform.position) * 0.5f;
+            _line.widthMultiplier = GetWorldSizeForPixels(lineMidpoint, _lineWidthPixels);
+
+            var labelHeightInLocalUnits = _label.rectTransform.rect.height;
+            var labelHeightInWorldUnits = GetWorldSizeForPixels(_labelRoot.position, _labelHeightPixels);
+            _labelRoot.localScale = Vector3.one * (labelHeightInWorldUnits / labelHeightInLocalUnits);
+        }
+
+        private float GetWorldSizeForPixels(Vector3 worldPosition, float sizeInPixels)
+        {
+            var distance = Vector3.Distance(_camera.transform.position, worldPosition);
+            var verticalWorldHeight = 2f * distance * Mathf.Tan(_camera.fieldOfView * 0.5f * Mathf.Deg2Rad);
+            return verticalWorldHeight * sizeInPixels / Screen.height;
         }
     }
 
