@@ -147,7 +147,7 @@ RectTransform:
   m_AnchorMin: {x: 0, y: 0}
   m_AnchorMax: {x: 0, y: 0}
   m_AnchoredPosition: {x: 0, y: 0}
-  m_SizeDelta: {x: 100, y: 100}
+  m_SizeDelta: {x: 80, y: 80}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &8889032159102425111
 MonoBehaviour:
@@ -164,7 +164,6 @@ MonoBehaviour:
   _buttonName: {fileID: 3526624426076006392}
   _buttonImage: {fileID: 2109173608704193018}
   _buttonElement: {fileID: 8067857965783657323}
-  _onSetPresetButtonId: {fileID: 11400000, guid: f910dadc87a5a2d459ebbfd2163312ce, type: 2}
 --- !u!1 &8499000966200074120
 GameObject:
   m_ObjectHideFlags: 0
