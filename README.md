@@ -26,14 +26,20 @@ Poor results:
 
 2)When model is rotating, the raycast could hit a different point on the model which shifts the model. 
 ## Snapping
+Since I'm assuming I know the model from the Start(), I stored the edge and corner information at the start. 
+
+### Edges
+I gave an arbitrary number for EdgeSnapRadiusPixels. I would check all the edges and compare the point on the edge to the mouse position.  If that point on the edge to mouse position has a distance less then EdgesSnapRadiusPixels then that is the closest point. If none of the edges to mouse position has a distance less then EdgeSnapRadiusPixels then stick with the surface's position. Once I get the clsoest Edge I move on to corners, see next section. 
 
 ### Corners
-I gave an arbitrary number for CornerSnapRadiusPixels. I would check all the corner and compare it to the mouse position.  If a corner to mouse position has a distance less then CornerSnapRadiusPixels then that is the closest corner. If none of the corner to mouse position has a distance less then CornerSnapRadiusPixels then stick with the surface's position. Then using that position I would spawn the point (LineLabelWithDistance). 
+I gave an arbitrary number for CornerSnapRadiusPixels. I would check all the corners and compare it to the mouse position.  If a corner to mouse position has a distance less then CornerSnapRadiusPixels then that is the closest corner. If none of the corner to mouse position has a distance less then CornerSnapRadiusPixels then stick with the surface's position OR the edge because edge was checked first and if there was a closer edge then it would return that position instead. Then using that position I would spawn the point (LineLabelWithDistance). I only check corners that are in front of the camera. 
 
 Poor results: 
-Since I gave arbitrary numbers, sometimes when it looks likes it should snap to the corner, it may go to the surface instead. I haven't figured out the "magic number" and potentially doing the "magic number" method is not the way to go since I had to tweak CornerSnapRadiusPixels multiple times. 
+Since I gave arbitrary numbers, sometimes when it looks likes it should snap to the corner or edge, sometimes it may go to the surface instead.
 
 # What is unfinished
+Optional: A marker that follows the pointer
+Adding a grid in the background as shown in the designs
 
 # The AI Tools you used
 - Chatgpt

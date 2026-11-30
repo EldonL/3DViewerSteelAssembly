@@ -51,6 +51,7 @@ namespace ThreeDViewerSteelAssembly.SceneControllers
         private const float CornerStraightnessAngle = 15f;
         private const float CornerSnapRadiusPixels = 12f;
         private List<Edge> _edges = new();
+        private const float EdgeSnapRadiusPixels = 12f;
         [System.Serializable]
         public class Edge
         {
@@ -307,7 +308,7 @@ namespace ThreeDViewerSteelAssembly.SceneControllers
                 _measurementDragStartPosition = screenPosition;
                 if (_isMeasuringDrag)
                 {
-                    var firstPoint = GetCornerSnappedPoint(screenPosition, firstHit);
+                    var firstPoint = GetSnappedPoint(screenPosition, firstHit);
                     _firstMeasurementPointLocal = _selectedModel.transform.InverseTransformPoint(firstPoint);
                 }
             }
@@ -335,7 +336,7 @@ namespace ThreeDViewerSteelAssembly.SceneControllers
             }
 
             var firstMeasurementPoint = _selectedModel.transform.TransformPoint(_firstMeasurementPointLocal);
-            var secondMeasurementPoint = GetCornerSnappedPoint(screenPosition, hit);
+            var secondMeasurementPoint = GetSnappedPoint(screenPosition, hit);
             var distanceInMillimeters = Mathf.RoundToInt(Vector3.Distance(firstMeasurementPoint, secondMeasurementPoint) * 1000f);
             var measurement = Instantiate(_lineLabelWithDistancePrefab, _selectedModel.transform);
             var measurementPosition = (firstMeasurementPoint + secondMeasurementPoint) * 0.5f;
@@ -352,7 +353,7 @@ namespace ThreeDViewerSteelAssembly.SceneControllers
                 return false;
             }
 
-            return selectedModelHit.transform == selectedModelHit.transform.IsChildOf(_selectedModel.transform);
+            return selectedModelHit.transform == _selectedModel.transform || selectedModelHit.transform.IsChildOf(_selectedModel.transform);
         }
 
         private void SetCornerInformationFromSelectedModel()
@@ -414,9 +415,9 @@ namespace ThreeDViewerSteelAssembly.SceneControllers
             directions.Add(direction);
         }
 
-        private Vector3 GetCornerSnappedPoint(Vector2 screenCursorPosition, RaycastHit hitSurface)
+        private Vector3 GetCornerSnappedPoint(Vector2 screenCursorPosition, Vector3 fallbackPoint)
         {
-            var bestPoint = hitSurface.point;
+            var bestPoint = fallbackPoint;
             var bestDistance = CornerSnapRadiusPixels * CornerSnapRadiusPixels;
 
             foreach (var cornerLocal in _corners)
@@ -497,22 +498,58 @@ namespace ThreeDViewerSteelAssembly.SceneControllers
         }
 
 
-        private void OnDrawGizmosSelected()
+        private Vector3 GetEdgeSnappedPoint(Vector2 screenCursorPosition, Vector3 fallbackPoint)
         {
+            var bestPoint = fallbackPoint;
+            var bestDistanceSquared = EdgeSnapRadiusPixels * EdgeSnapRadiusPixels;
 
-
-            Gizmos.color = Color.yellow;
             foreach (var edge in _edges)
-            {   
-                Gizmos.DrawLine(_selectedModel.transform.TransformPoint(edge.start), _selectedModel.transform.TransformPoint(edge.end));
+            {
+                var startWorld = _selectedModel.transform.TransformPoint(edge.start);
+                var endWorld = _selectedModel.transform.TransformPoint(edge.end);
+                var startScreen = _camera.WorldToScreenPoint(startWorld);
+                var endScreen = _camera.WorldToScreenPoint(endWorld);
+
+                if (startScreen.z <= 0f || endScreen.z <= 0f)
+                {
+                    continue;
+                }
+
+                var screenStart = new Vector2(startScreen.x, startScreen.y);
+                var screenEnd = new Vector2(endScreen.x, endScreen.y);
+                var screenSegment = screenEnd - screenStart;
+                var segmentLengthSquared = screenSegment.sqrMagnitude;
+
+                if (segmentLengthSquared <= Mathf.Epsilon)
+                {
+                    continue;
+                }
+
+                var screenT = Mathf.Clamp01(Vector2.Dot(screenCursorPosition - screenStart, screenSegment) / segmentLengthSquared);
+
+                var closestScreenPoint = screenStart + screenSegment * screenT;
+                var screenDelta = closestScreenPoint - screenCursorPosition;
+                var distanceSquared = screenDelta.sqrMagnitude;
+
+                if (distanceSquared < bestDistanceSquared)
+                {
+                    bestDistanceSquared = distanceSquared;
+
+                    var edgeT = screenT * startScreen.z /(endScreen.z * (1f - screenT) + startScreen.z * screenT);
+                    var edgeDirection = endWorld - startWorld;
+                    bestPoint = startWorld + edgeDirection * edgeT;
+                }
             }
 
-            Gizmos.color = Color.red;
-            foreach (var corner in _corners)
-            {         
-                Gizmos.DrawSphere(_selectedModel.transform.TransformPoint(corner), 0.01f);
-            }
+            return bestPoint;
         }
+
+        private Vector3 GetSnappedPoint(Vector2 screenPosition, RaycastHit hitSurface)
+        {
+            var edgePoint = GetEdgeSnappedPoint(screenPosition, hitSurface.point);
+            return GetCornerSnappedPoint(screenPosition, edgePoint);
+        }
+
 
     }
 
