@@ -158,7 +158,7 @@ namespace ThreeDViewerSteelAssembly.SceneControllers
         private void UpdatePivotFromViewCenter()
         {
             var centerRay = _camera.ViewportPointToRay(new Vector3(0.5f, 0.5f));
-            if (Physics.Raycast(centerRay, out var hit, _camera.farClipPlane))
+            if (Physics.Raycast(centerRay, out var hit))
             {
                 _pivot.transform.position = hit.point;
             }
