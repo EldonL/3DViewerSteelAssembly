@@ -51,6 +51,9 @@ I created 3 enums for MeasurementSnapType - Surface, Edge Corner. When checking 
   1. Generated the icons in Assets\ _3DViewerSteelAssembly\Sprites\ButtonIcons
 - Git Copilot 
 
+# Other notes: 
+sprites in Assets\_3DViewerSteelAssembly\Sprites\MarkerFollow were found from flaticon.com
+
 # Image and GIFS of Results: 
 ### Section 1. Screens: Navigation Between Tools
    ![Navigation Between Tools](ImageResults/NavigationBetweenTools.gif "Navigation Between Tools")
