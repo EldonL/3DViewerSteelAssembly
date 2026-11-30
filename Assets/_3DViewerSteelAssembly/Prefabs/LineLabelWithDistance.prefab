@@ -703,3 +703,6 @@ MonoBehaviour:
   _line: {fileID: 7081747571294873826}
   _label: {fileID: 7133743296429631257}
   _labelRoot: {fileID: 7340972956279049372}
+  _background: {fileID: 4775120876228588064}
+  _alwaysOnTopUiShader: {fileID: 4800000, guid: 91cf3e3458f44ecb90d037f492c64bad, type: 3}
+  _alwaysOnTopTextShader: {fileID: 4800000, guid: dd89cf5b9246416f84610a006f916af7, type: 3}
