@@ -76,3 +76,6 @@ I created 3 enums for MeasurementSnapType - Surface, Edge Corner. When checking 
 ### Section 3. Automatic Pivot
    ![Automatic Pivot](ImageResults/AutomaticPivot.gif "Automatic Pivot")
 
+### Section 4. Measure Tool - Custom Dimension, Snapping and Marker follow pointer
+   ![MeasureTool](ImageResults/MeasureTool.gif "MeasureTool")
+
