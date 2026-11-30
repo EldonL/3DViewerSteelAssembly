@@ -324,8 +324,10 @@ namespace ThreeDViewerSteelAssembly.SceneControllers
             var secondMeasurementPoint = hit.point;
             var distanceInMillimeters = Mathf.RoundToInt(Vector3.Distance(firstMeasurementPoint, secondMeasurementPoint) * 1000f);
             var measurement = Instantiate(_lineLabelWithDistancePrefab, _selectedModel.transform);
-            measurement.transform.position = (firstMeasurementPoint + secondMeasurementPoint) * 0.5f;
-            measurement.Init(firstMeasurementPoint,secondMeasurementPoint, distanceInMillimeters.ToString());
+            var measurementPosition = (firstMeasurementPoint + secondMeasurementPoint) * 0.5f;
+            measurement.transform.position = measurementPosition;
+            measurement.transform.rotation = Quaternion.LookRotation(measurementPosition - _camera.transform.position, _camera.transform.up);
+            measurement.Init(firstMeasurementPoint, secondMeasurementPoint, distanceInMillimeters.ToString());
 
         }
 
