@@ -56,20 +56,23 @@ I created 3 enums for MeasurementSnapType - Surface, Edge Corner. When checking 
    ![Navigation Between Tools](ImageResults/NavigationBetweenTools.gif "Navigation Between Tools")
 
 ### Section 2. Model Navigation: Move Tab to Pan Camera
-   ![Navigation Between Tools](ImageResults/ModelNavigationMove.gif "Move to Pan Camera")
+   ![Move to Pan Camera](ImageResults/ModelNavigationMove.gif "Move to Pan Camera")
 
 ### Section 2. Model Navigation: Rotate Tab to rotate model around current pivot
-   ![Navigation Between Tools](ImageResults/ModelNavigationRotate.gif "Rotate Tab to rotate model around current pivot")
+   ![Rotate Tab to rotate model around current pivot](ImageResults/ModelNavigationRotate.gif "Rotate Tab to rotate model around current pivot")
 
 ### Section 2. Model Navigation: Rotation moves the model around pivot
-   ![Navigation Between Tools](ImageResults/ModelNavigationRotation.gif "Rotation moves the model around pivot")
+   ![Rotation moves the model around pivot](ImageResults/ModelNavigationRotation.gif "Rotation moves the model around pivot")
 
 ### Section 2. Scroll Wheel Zooms
-   ![Navigation Between Tools](ImageResults/ScrollWheelZooms.gif "Scroll Wheel Zooms")
+   ![Scroll Wheel Zooms](ImageResults/ScrollWheelZooms.gif "Scroll Wheel Zooms")
 
 ### Section 2. Reset Button
-   ![Navigation Between Tools](ImageResults/ResetButton.gif "Reset Button")
+   ![Reset Button](ImageResults/ResetButton.gif "Reset Button")
 
 ### Section 2. Optional: View presets
-   ![Navigation Between Tools](ImageResults/OptionalViewPreset.gif " Optional: View presets")
+   ![Optional: View presets](ImageResults/OptionalViewPreset.gif " Optional: View presets")
+
+### Section 3. Automatic Pivot
+   ![Automatic Pivot](ImageResults/AutomaticPivot.gif "Automatic Pivot")
 
