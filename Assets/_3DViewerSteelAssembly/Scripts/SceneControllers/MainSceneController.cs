@@ -1,3 +1,4 @@
+using System.Globalization;
 using UnityEngine;
 using ThreeDViewerSteelAssembly.UIs.Menus.Views;
 using UnityEngine.InputSystem;
@@ -15,6 +16,12 @@ namespace ThreeDViewerSteelAssembly.SceneControllers
             Move,
             Rotate
         }
+
+        private enum MeasureNavigation
+        {
+            None,
+            Custom,
+        }
         [SerializeField] private Camera _camera;
         private float _pivotScreenSize = 10f;
         private float _moveSpeed = 0.1f;
@@ -30,7 +37,11 @@ namespace ThreeDViewerSteelAssembly.SceneControllers
         private Vector3 _pivotStartPosition;
         private readonly RaycastHit[] _pivotRaycastHits = new RaycastHit[32];
         private bool _isRotatingDrag;
-        [SerializeField] private LineLabelWithDistance _lineLabelWithDistancePrefab; 
+        [SerializeField] private LineLabelWithDistance _lineLabelWithDistancePrefab;
+        private MeasureNavigation _measureNavigation = MeasureNavigation.None;
+        private bool _isMeasuringDrag;
+        private bool _hasFirstMeasurementPoint;
+        private Vector3 _firstMeasurementPointLocal;
 
         protected override void Start()
         {
@@ -48,6 +59,7 @@ namespace ThreeDViewerSteelAssembly.SceneControllers
         
         private void Update()
         {
+            Custom();
             Move();
             Rotate();
             Zoom();
@@ -56,12 +68,14 @@ namespace ThreeDViewerSteelAssembly.SceneControllers
                 UpdatePivotFromViewCenter();
             }
 
-
         }
 
         public void OnOpenConfirmView()
         {
             _confirmView = ShowView(ViewType.confirmView, null, "Mock UI", "No need to implement as mentioned Unity Developer Technical Test", "Cancel") as ConfirmView;
+            _measureNavigation = MeasureNavigation.None;
+            _isMeasuringDrag = false;
+            _hasFirstMeasurementPoint = false;
             _mainView.HideMeasureBar();
            
         }
@@ -78,11 +92,13 @@ namespace ThreeDViewerSteelAssembly.SceneControllers
         public void OnMovePressed()
         {
             _activeModelNavigation = ActiveModelNavigation.Move;
+            _measureNavigation = MeasureNavigation.None;
+            _isMeasuringDrag = false;
 
         }
         private void Move()
         {
-            if (_activeModelNavigation != ActiveModelNavigation.Move)
+            if (_activeModelNavigation != ActiveModelNavigation.Move || _isMeasuringDrag)
             {
                 return;
             }
@@ -103,10 +119,16 @@ namespace ThreeDViewerSteelAssembly.SceneControllers
         public void OnRotatePressed()
         {
             _activeModelNavigation = ActiveModelNavigation.Rotate;
+            _measureNavigation = MeasureNavigation.None;
+            _isMeasuringDrag = false;
         }
 
         private void Rotate()
         {
+            if (_isMeasuringDrag)
+            {
+                return;
+            }
             if (_activeModelNavigation != ActiveModelNavigation.Rotate)
             {
                 _isRotatingDrag = false;
@@ -261,7 +283,78 @@ namespace ThreeDViewerSteelAssembly.SceneControllers
             _selectedModel.transform.position = _selectedModelStartPosition;
             _selectedModel.transform.rotation = Quaternion.identity;
         }
-        
+
+        public void OnCustomPressed()
+        {
+            _measureNavigation = MeasureNavigation.Custom;
+            _activeModelNavigation = ActiveModelNavigation.None;
+            _isMeasuringDrag = false;
+            _isRotatingDrag = false;
+            _pivot.SetActive(false);
+        }
+
+        private void Custom()
+        {
+            if (_measureNavigation != MeasureNavigation.Custom)
+            {
+                return;
+            }
+
+            var mouse = Mouse.current;
+            var screenPosition = mouse.position.ReadValue();
+            if (mouse.leftButton.wasPressedThisFrame)
+            {
+                _isMeasuringDrag = TryGetSelectedModelHit(screenPosition, out _);
+            }
+
+            if (!mouse.leftButton.wasReleasedThisFrame || !_isMeasuringDrag)
+            {
+                return;
+            }
+
+            _isMeasuringDrag = false;
+            if (!TryGetSelectedModelHit(screenPosition, out var hit))
+            {
+                return;
+            }
+
+            if (!_hasFirstMeasurementPoint)
+            {
+                _firstMeasurementPointLocal = _selectedModel.transform.InverseTransformPoint(hit.point);
+                _hasFirstMeasurementPoint = true;
+                return;
+            }
+
+            var firstMeasurementPoint = _selectedModel.transform.TransformPoint(_firstMeasurementPointLocal);
+            var secondMeasurementPoint = hit.point;
+            var distanceInMillimeters = Vector3.Distance(firstMeasurementPoint, secondMeasurementPoint) * 1000f;
+            var measurement = Instantiate(_lineLabelWithDistancePrefab, _selectedModel.transform);
+            measurement.transform.position = (firstMeasurementPoint + secondMeasurementPoint) * 0.5f;
+            measurement.Init(firstMeasurementPoint,secondMeasurementPoint, distanceInMillimeters.ToString("F2", CultureInfo.InvariantCulture) + " mm");
+
+            _hasFirstMeasurementPoint = false;
+        }
+
+        private bool TryGetSelectedModelHit(Vector2 screenPosition, out RaycastHit selectedModelHit)
+        {
+            var hits = Physics.RaycastAll(_camera.ScreenPointToRay(screenPosition), _camera.farClipPlane);
+            var closestDistance = float.PositiveInfinity;
+            selectedModelHit = default;
+
+            foreach (var hit in hits)
+            {
+
+                if (hit.distance >= closestDistance)
+                {
+                    continue;
+                }
+
+                closestDistance = hit.distance;
+                selectedModelHit = hit;
+            }
+
+            return closestDistance < float.PositiveInfinity;
+        }
 
     }
 

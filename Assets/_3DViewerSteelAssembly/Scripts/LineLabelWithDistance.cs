@@ -15,8 +15,8 @@ namespace ThreeDViewerSteelAssembly
             _point1.transform.position = position1;
             _point2.transform.position = position2;
             _label.text = distance;
-            _line.SetPosition(0, position1);
-            _line.SetPosition(1, position2);
+            _line.SetPosition(0, _line.transform.InverseTransformPoint(position1));
+            _line.SetPosition(1, _line.transform.InverseTransformPoint(position2));
         }
     }
 

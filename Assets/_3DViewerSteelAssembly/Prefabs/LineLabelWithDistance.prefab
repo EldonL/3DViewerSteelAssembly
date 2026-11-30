@@ -281,7 +281,6 @@ GameObject:
   - component: {fileID: 1584645243929448152}
   - component: {fileID: 8576585772814297070}
   - component: {fileID: 3284875894601857500}
-  - component: {fileID: 1911269781079837076}
   m_Layer: 0
   m_Name: point1
   m_TagString: Untagged
@@ -354,27 +353,6 @@ MeshRenderer:
   m_SortingLayer: 0
   m_SortingOrder: 0
   m_AdditionalVertexStreams: {fileID: 0}
---- !u!135 &1911269781079837076
-SphereCollider:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 3831197178852246133}
-  m_Material: {fileID: 0}
-  m_IncludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_ExcludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_LayerOverridePriority: 0
-  m_IsTrigger: 0
-  m_ProvidesContacts: 0
-  m_Enabled: 1
-  serializedVersion: 3
-  m_Radius: 0.5
-  m_Center: {x: 0, y: 0, z: 0}
 --- !u!1 &5724186398093412184
 GameObject:
   m_ObjectHideFlags: 0
@@ -386,7 +364,6 @@ GameObject:
   - component: {fileID: 6763241102425839285}
   - component: {fileID: 6700353999642815862}
   - component: {fileID: 8148318513461069933}
-  - component: {fileID: 1213353043035395352}
   m_Layer: 0
   m_Name: point2
   m_TagString: Untagged
@@ -459,27 +436,6 @@ MeshRenderer:
   m_SortingLayer: 0
   m_SortingOrder: 0
   m_AdditionalVertexStreams: {fileID: 0}
---- !u!135 &1213353043035395352
-SphereCollider:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 5724186398093412184}
-  m_Material: {fileID: 0}
-  m_IncludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_ExcludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_LayerOverridePriority: 0
-  m_IsTrigger: 0
-  m_ProvidesContacts: 0
-  m_Enabled: 1
-  serializedVersion: 3
-  m_Radius: 0.5
-  m_Center: {x: 0, y: 0, z: 0}
 --- !u!1 &5930415493765337691
 GameObject:
   m_ObjectHideFlags: 0
