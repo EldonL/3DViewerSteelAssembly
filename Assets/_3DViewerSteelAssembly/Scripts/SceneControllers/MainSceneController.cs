@@ -2,6 +2,8 @@ using System.Globalization;
 using UnityEngine;
 using ThreeDViewerSteelAssembly.UIs.Menus.Views;
 using UnityEngine.InputSystem;
+using System.Collections.Generic;
+using Unity.VisualScripting;
 
 namespace ThreeDViewerSteelAssembly.SceneControllers
 {
@@ -44,6 +46,17 @@ namespace ThreeDViewerSteelAssembly.SceneControllers
         private Vector2 _measurementDragStartPosition;
         private Vector3 _firstMeasurementPointLocal;
 
+        private List<Vector3> _corners = new();
+        private const float CornerPositionTolerance = 0.0001f;
+        private const float CornerStraightnessAngle = 15f;
+        private List<Edge> _edges = new();
+        [System.Serializable]
+        public class Edge
+        {
+            public Vector3 start;
+            public Vector3 end;
+        }
+
         protected override void Start()
         {
             base.Start();
@@ -56,8 +69,10 @@ namespace ThreeDViewerSteelAssembly.SceneControllers
             _pivotStartPosition = _pivot.transform.position;
             _pivot.SetActive(false);
             Top();
+            SetEdgeInformationFromSelectedModel();
+            SetCornerInformationFromSelectedModel();
         }
-        
+
         private void Update()
         {
             Custom();
@@ -77,12 +92,12 @@ namespace ThreeDViewerSteelAssembly.SceneControllers
             _measureNavigation = MeasureNavigation.None;
             _isMeasuringDrag = false;
             _mainView.HideMeasureBar();
-           
+
         }
 
         public void OnOpenMeasureTool()
         {
-            if(_confirmView !=null)
+            if (_confirmView != null)
             {
                 _confirmView.Back();
             }
@@ -199,7 +214,7 @@ namespace ThreeDViewerSteelAssembly.SceneControllers
 
         public void PresetTopView()
         {
-            ResetToStartPositionAndRotationZero();     
+            ResetToStartPositionAndRotationZero();
             Top();
         }
 
@@ -216,7 +231,7 @@ namespace ThreeDViewerSteelAssembly.SceneControllers
 
         private void Side()
         {
-           RotateObjectAroundCurrentPivot(Vector3.right, 0f);//I would have thought it was Vector3.up for side view, but in 03_side_view.png, it looks like Vector3.right 0f so I've set it to that.             
+            RotateObjectAroundCurrentPivot(Vector3.right, 0f);//I would have thought it was Vector3.up for side view, but in 03_side_view.png, it looks like Vector3.right 0f so I've set it to that.             
         }
 
         public void PresetDiagonalView()
@@ -224,7 +239,7 @@ namespace ThreeDViewerSteelAssembly.SceneControllers
             ResetToStartPositionAndRotationZero();
             Diagonal();
         }
-        
+
         private void Diagonal()
         {
             RotateObjectAroundCurrentPivot(Vector3.up, 45f);
@@ -339,6 +354,137 @@ namespace ThreeDViewerSteelAssembly.SceneControllers
             }
 
             return selectedModelHit.transform == selectedModelHit.transform.IsChildOf(_selectedModel.transform);
+        }
+
+        private void SetCornerInformationFromSelectedModel()
+        {
+            _corners.Clear();
+
+            var directionsByPosition = new Dictionary<Vector3Int, List<Vector3>>();
+            var positionsByKey = new Dictionary<Vector3Int, Vector3>();
+
+            foreach (var edge in _edges)
+            {
+                AddCornerDirection(edge.start, edge.end - edge.start, directionsByPosition, positionsByKey);
+                AddCornerDirection(edge.end, edge.start - edge.end, directionsByPosition, positionsByKey);
+            }
+
+            var collinearThreshold = Mathf.Cos(CornerStraightnessAngle * Mathf.Deg2Rad);
+
+            foreach (var entry in directionsByPosition)
+            {
+                var directions = entry.Value;
+                var isCorner = false;
+
+                for (var i = 0; i < directions.Count && !isCorner; i++)
+                {
+                    for (var j = i + 1; j < directions.Count; j++)
+                    {
+                        if (Mathf.Abs(Vector3.Dot(directions[i], directions[j])) < collinearThreshold)
+                        {
+                            isCorner = true;
+                            break;
+                        }
+                    }
+                }
+
+                if (isCorner)
+                {
+                    _corners.Add(positionsByKey[entry.Key]);
+                }
+            }
+        }
+
+        private void AddCornerDirection(Vector3 position, Vector3 direction, Dictionary<Vector3Int, List<Vector3>> directionsByPosition, Dictionary<Vector3Int, Vector3> positionsByKey)
+        {
+            if (direction.sqrMagnitude < 0.0000001f)
+            {
+                return;
+            }
+
+            direction.Normalize();
+
+            var key = new Vector3Int(Mathf.RoundToInt(position.x / CornerPositionTolerance), Mathf.RoundToInt(position.y / CornerPositionTolerance), Mathf.RoundToInt(position.z / CornerPositionTolerance));
+            if (!directionsByPosition.TryGetValue(key, out var directions))
+            {
+                directions = new List<Vector3>();
+                directionsByPosition.Add(key, directions);
+                positionsByKey.Add(key, position);
+            }
+
+            directions.Add(direction);
+        }
+
+        private void SetEdgeInformationFromSelectedModel()
+        {
+            _edges.Clear();
+            MeshFilter[] meshFilters = _selectedModel.GetComponentsInChildren<MeshFilter>();
+            foreach (MeshFilter meshFilter in meshFilters)
+            {
+                Mesh mesh = meshFilter.sharedMesh;
+                Vector3[] vertices = mesh.vertices;
+                int[] triangles = mesh.triangles;
+                Dictionary<(int, int), List<Vector3>> edgeNormals = new();
+                for (int i = 0; i < triangles.Length; i += 3)
+                {
+                    int a = triangles[i];
+                    int b = triangles[i + 1];
+                    int c = triangles[i + 2];
+                    Vector3 normal = Vector3.Cross(vertices[b] - vertices[a], vertices[c] - vertices[a]).normalized;
+                    AddEdge(edgeNormals, a, b, normal);
+                    AddEdge(edgeNormals, b, c, normal);
+                    AddEdge(edgeNormals, c, a, normal);
+                }
+
+                foreach (var entry in edgeNormals)
+                {
+                    List<Vector3> normals = entry.Value;
+                    if (normals.Count > 1 && Vector3.Angle(normals[0], normals[1]) < 25f)
+                    {
+                        continue;
+                    }
+                    int startIndex = entry.Key.Item1;
+                    int endIndex = entry.Key.Item2;
+
+                    Vector3 start = _selectedModel.transform.InverseTransformPoint(meshFilter.transform.TransformPoint(vertices[startIndex]));
+                    Vector3 end = _selectedModel.transform.InverseTransformPoint(meshFilter.transform.TransformPoint(vertices[endIndex]));
+                    _edges.Add(new Edge
+                    {
+                        start = start,
+                        end = end
+                    });
+
+                }
+            }
+        }
+
+        private void AddEdge(Dictionary<(int, int), List<Vector3>> edgeNormals, int vertexA, int vertexB, Vector3 normal)
+        {
+            var key = vertexA < vertexB ? (vertexA, vertexB) : (vertexB, vertexA);
+            if (!edgeNormals.TryGetValue(key, out List<Vector3> normals))
+            {
+                normals = new List<Vector3>();
+                edgeNormals.Add(key, normals);
+            }
+            normals.Add(normal);
+        }
+
+
+        private void OnDrawGizmosSelected()
+        {
+
+
+            Gizmos.color = Color.yellow;
+            foreach (var edge in _edges)
+            {   
+                Gizmos.DrawLine(_selectedModel.transform.TransformPoint(edge.start), _selectedModel.transform.TransformPoint(edge.end));
+            }
+
+            Gizmos.color = Color.red;
+            foreach (var corner in _corners)
+            {         
+                Gizmos.DrawSphere(_selectedModel.transform.TransformPoint(corner), 0.01f);
+            }
         }
 
     }
