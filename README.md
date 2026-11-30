@@ -37,9 +37,13 @@ I gave an arbitrary number for CornerSnapRadiusPixels. I would check all the cor
 Poor results: 
 Since I gave arbitrary numbers, sometimes when it looks likes it should snap to the corner or edge, sometimes it may go to the surface instead.
 
+### Marker that follows pointer
+Created a marker prefab and assigned a MarkerFollowsPointer script. All that does is assign the icons and enable/disable root. When does icon and root get updated? That is up to MainSceneController
+
+I created 3 enums for MeasurementSnapType - Surface, Edge Corner. When checking for closest point on the edge, if an edge is the closer one, it will will return true, then checks corner and return true if corner is the closest. If one of them is true, then set the enum for either edge or corner. If none are true, assume surface. Depending on the enum set, the icon will change according to that. 
+
 # What is unfinished
-1. Optional: A marker that follows the pointer
-2. Adding a grid in the background as shown in the designs
+1. Adding a grid in the background as shown in the designs
 
 # The AI Tools you used
 - Chatgpt

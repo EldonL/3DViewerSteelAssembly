@@ -24,6 +24,14 @@ namespace ThreeDViewerSteelAssembly.SceneControllers
             None,
             Custom,
         }
+
+        private enum MeasurementSnapType
+        {
+            Surface,
+            Edge,
+            Corner
+        }
+
         [SerializeField] private Camera _camera;
         private float _pivotScreenSize = 10f;
         private float _moveSpeed = 0.1f;
@@ -59,6 +67,8 @@ namespace ThreeDViewerSteelAssembly.SceneControllers
             public Vector3 end;
         }
 
+        [SerializeField] private MarkerFollowsPointer _markerFollowsPointer; 
+
         protected override void Start()
         {
             base.Start();
@@ -73,6 +83,7 @@ namespace ThreeDViewerSteelAssembly.SceneControllers
             Top();
             SetEdgeInformationFromSelectedModel();
             SetCornerInformationFromSelectedModel();
+            _markerFollowsPointer.EnableMarkerFollowsPointer(false);
         }
 
         private void Update()
@@ -296,20 +307,47 @@ namespace ThreeDViewerSteelAssembly.SceneControllers
         {
             if (_measureNavigation != MeasureNavigation.Custom)
             {
+                _markerFollowsPointer.EnableMarkerFollowsPointer(false);
                 return;
             }
 
             var mouse = Mouse.current;
             var screenPosition = mouse.position.ReadValue();
+            var hasSelectedModelHit = TryGetSelectedModelHit(screenPosition, out var hit);
+            var snappedPoint = Vector3.zero;
+            var snapType = MeasurementSnapType.Surface;
+
+            if (hasSelectedModelHit)
+            {
+                snappedPoint = GetSnappedPoint(screenPosition, hit, out snapType);
+                _markerFollowsPointer.transform.position = snappedPoint;
+                switch (snapType)
+                {
+                    case MeasurementSnapType.Corner:
+                        _markerFollowsPointer.SetCornerIcon();
+                        break;
+                    case MeasurementSnapType.Edge:
+                        _markerFollowsPointer.SetEdgeIcon();
+                        break;
+                    default:
+                        _markerFollowsPointer.SetSurfaceIcon();
+                        break;
+                }
+                _markerFollowsPointer.EnableMarkerFollowsPointer(true);
+            }
+            else
+            {
+                _markerFollowsPointer.EnableMarkerFollowsPointer(false);
+            }
+
             if (mouse.leftButton.wasPressedThisFrame)
             {
-                _isMeasuringDrag = TryGetSelectedModelHit(screenPosition, out var firstHit);
+                _isMeasuringDrag = hasSelectedModelHit;
                 _hasMeasurementDragMoved = false;
                 _measurementDragStartPosition = screenPosition;
                 if (_isMeasuringDrag)
                 {
-                    var firstPoint = GetSnappedPoint(screenPosition, firstHit);
-                    _firstMeasurementPointLocal = _selectedModel.transform.InverseTransformPoint(firstPoint);
+                    _firstMeasurementPointLocal = _selectedModel.transform.InverseTransformPoint(snappedPoint);
                 }
             }
 
@@ -330,13 +368,13 @@ namespace ThreeDViewerSteelAssembly.SceneControllers
             }
 
             _hasMeasurementDragMoved = false;
-            if (!TryGetSelectedModelHit(screenPosition, out var hit))
+            if (!hasSelectedModelHit)
             {
                 return;
             }
 
             var firstMeasurementPoint = _selectedModel.transform.TransformPoint(_firstMeasurementPointLocal);
-            var secondMeasurementPoint = GetSnappedPoint(screenPosition, hit);
+            var secondMeasurementPoint = snappedPoint;
             var distanceInMillimeters = Mathf.RoundToInt(Vector3.Distance(firstMeasurementPoint, secondMeasurementPoint) * 1000f);
             var measurement = Instantiate(_lineLabelWithDistancePrefab, _selectedModel.transform);
             var measurementPosition = (firstMeasurementPoint + secondMeasurementPoint) * 0.5f;
@@ -415,10 +453,11 @@ namespace ThreeDViewerSteelAssembly.SceneControllers
             directions.Add(direction);
         }
 
-        private Vector3 GetCornerSnappedPoint(Vector2 screenCursorPosition, Vector3 fallbackPoint)
+        private Vector3 GetCornerSnappedPoint(Vector2 screenCursorPosition, Vector3 fallbackPoint, out bool snappedToCorner)
         {
             var bestPoint = fallbackPoint;
             var bestDistance = CornerSnapRadiusPixels * CornerSnapRadiusPixels;
+            snappedToCorner = false;
 
             foreach (var cornerLocal in _corners)
             {
@@ -437,6 +476,7 @@ namespace ThreeDViewerSteelAssembly.SceneControllers
                 {
                     bestDistance = distance;
                     bestPoint = cornerWorld;
+                    snappedToCorner = true;
                 }
             }
 
@@ -498,10 +538,11 @@ namespace ThreeDViewerSteelAssembly.SceneControllers
         }
 
 
-        private Vector3 GetEdgeSnappedPoint(Vector2 screenCursorPosition, Vector3 fallbackPoint)
+        private Vector3 GetEdgeSnappedPoint(Vector2 screenCursorPosition, Vector3 fallbackPoint, out bool snappedToEdge)
         {
             var bestPoint = fallbackPoint;
             var bestDistanceSquared = EdgeSnapRadiusPixels * EdgeSnapRadiusPixels;
+            snappedToEdge = false;
 
             foreach (var edge in _edges)
             {
@@ -534,6 +575,7 @@ namespace ThreeDViewerSteelAssembly.SceneControllers
                 if (distanceSquared < bestDistanceSquared)
                 {
                     bestDistanceSquared = distanceSquared;
+                    snappedToEdge = true;
 
                     var edgeT = screenT * startScreen.z /(endScreen.z * (1f - screenT) + startScreen.z * screenT);
                     var edgeDirection = endWorld - startWorld;
@@ -544,10 +586,25 @@ namespace ThreeDViewerSteelAssembly.SceneControllers
             return bestPoint;
         }
 
-        private Vector3 GetSnappedPoint(Vector2 screenPosition, RaycastHit hitSurface)
+        private Vector3 GetSnappedPoint(Vector2 screenPosition, RaycastHit hitSurface, out MeasurementSnapType snapType)
         {
-            var edgePoint = GetEdgeSnappedPoint(screenPosition, hitSurface.point);
-            return GetCornerSnappedPoint(screenPosition, edgePoint);
+            var edgePoint = GetEdgeSnappedPoint(screenPosition, hitSurface.point, out var snappedToEdge);
+            var snappedPoint = GetCornerSnappedPoint(screenPosition, edgePoint, out var snappedToCorner);
+
+            if (snappedToCorner)
+            {
+                snapType = MeasurementSnapType.Corner;
+            }
+            else if (snappedToEdge)
+            {
+                snapType = MeasurementSnapType.Edge;
+            }
+            else
+            {
+                snapType = MeasurementSnapType.Surface;
+            }
+
+            return snappedPoint;
         }
 
 
