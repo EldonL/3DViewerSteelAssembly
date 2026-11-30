@@ -17,12 +17,13 @@
 ## Automatic pivot
 I attached mesh colliders to all the child gameobjects of B1007 (aka selected model). 
 Then using a raycast from the camera's center view, it will hit the selected model. I am making an assumption that only the selected model exist in the scene so I am not considering other colliders. This is checked at the start (assumption that the selected model begins in the middle from the top view) so this satisfies "At the start, the pivot is at the centre of the model."
+Regarding "The model must not move on screen when the pivot changes.", since I'm checking where the pivot should be based on raycast hitting the model, the pivot is using the raycast hit point positino so the model is not affected. 
+The pivot only appears when user rotates and the pivot's scale is updated so that it appears as it is the same size even if user zooms in. This satisfies "A small marker shows the pivot while the user rotates."
 
-Then checking all the raycasthits in the array, I check which one is the closest and assign the pivot's position to that point So this satisfies "The model must not move on screen when the pivot changes."
-The pivot only appears when user rotates and the pivot's scale is updated so that it appears as it is the same size even if user zoomes in. This satisfies "A small marker shows the pivot while the user rotates."
+Poor results: 
+1)For "The pivot is always near the centre of the view" if the selected model is slightly out of view, say only 1/3 is viewable from the camera, then the pivot will go to the nearest hit point so the pivot will not be in the center of the view but the closest hit point that the camera sees. 
 
-Poor results: For "The pivot is always near the centre of the view" if the selected model is slightly out of view, say only 1/3 is viewable from the camera, then the pivot will go to the nearest hit point so the pivot will not be in the center of the view but the closest hit point that the camera sees. 
-
+2)When model is rotating, the raycast could hit a different point on the model which shifts the model. 
 ## Snapping
 
 
