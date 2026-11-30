@@ -322,10 +322,10 @@ namespace ThreeDViewerSteelAssembly.SceneControllers
 
             var firstMeasurementPoint = _selectedModel.transform.TransformPoint(_firstMeasurementPointLocal);
             var secondMeasurementPoint = hit.point;
-            var distanceInMillimeters = Vector3.Distance(firstMeasurementPoint, secondMeasurementPoint) * 1000f;
+            var distanceInMillimeters = Mathf.RoundToInt(Vector3.Distance(firstMeasurementPoint, secondMeasurementPoint) * 1000f);
             var measurement = Instantiate(_lineLabelWithDistancePrefab, _selectedModel.transform);
             measurement.transform.position = (firstMeasurementPoint + secondMeasurementPoint) * 0.5f;
-            measurement.Init(firstMeasurementPoint,secondMeasurementPoint, distanceInMillimeters.ToString("F2", CultureInfo.InvariantCulture) + " mm");
+            measurement.Init(firstMeasurementPoint,secondMeasurementPoint, distanceInMillimeters.ToString());
 
         }
 
