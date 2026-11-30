@@ -52,15 +52,24 @@ I created 3 enums for MeasurementSnapType - Surface, Edge Corner. When checking 
 - Git Copilot 
 
 # Image and GIFS of Results: 
-### 1. Screens: Navigation Between Tools
+### Section 1. Screens: Navigation Between Tools
    ![Navigation Between Tools](ImageResults/NavigationBetweenTools.gif "Navigation Between Tools")
 
-### 2. Model Navigation: Move Tab to Pan Camera
+### Section 2. Model Navigation: Move Tab to Pan Camera
    ![Navigation Between Tools](ImageResults/ModelNavigationMove.gif "Move to Pan Camera")
 
-### 2. Model Navigation: Rotate Tab to rotate model around current pivot
+### Section 2. Model Navigation: Rotate Tab to rotate model around current pivot
    ![Navigation Between Tools](ImageResults/ModelNavigationRotate.gif "Rotate Tab to rotate model around current pivot")
 
-### 2. Model Navigation: Rotation moves the model around pivot
+### Section 2. Model Navigation: Rotation moves the model around pivot
    ![Navigation Between Tools](ImageResults/ModelNavigationRotation.gif "Rotation moves the model around pivot")
+
+### Section 2. Scroll Wheel Zooms
+   ![Navigation Between Tools](ImageResults/ScrollWheelZooms.gif "Scroll Wheel Zooms")
+
+### Section 2. Reset Button
+   ![Navigation Between Tools](ImageResults/ResetButton.gif "Reset Button")
+
+### Section 2. Optional: View presets
+   ![Navigation Between Tools](ImageResults/OptionalViewPreset.gif " Optional: View presets")
 
