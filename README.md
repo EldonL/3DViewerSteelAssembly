@@ -43,12 +43,13 @@ Created a marker prefab and assigned a MarkerFollowsPointer script. All that doe
 I created 3 enums for MeasurementSnapType - Surface, Edge Corner. When checking for closest point on the edge, if an edge is the closer one, it will will return true, then checks corner and return true if corner is the closest. If one of them is true, then set the enum for either edge or corner. If none are true, assume surface. Depending on the enum set, the icon will change according to that. 
 
 # What is unfinished
-1. Adding a grid in the background as shown in the designs
+1. Closing the tools cancels an unfinished measurement - I may have misunderstood this one because there was nothing I see that "cancels" the custom process. If user pressess and drags to the correct position, it is saved. If they let go, I cancel that process. 
+2. Adding a grid in the background as shown in the designs
 
 # The AI Tools you used
 - Chatgpt
   1. Generated the icons in Assets\ _3DViewerSteelAssembly\Sprites\ButtonIcons
 - Git Copilot 
 
-# Results
-1. ![Build the veiwer screen and Measure panel. ](ImageResults/test.gif "Test Animation")
+# Image and GIFS of Results: 
+1. ![Navigation Between Tool](ImageResults/NavigationBetweenTools.gif "Navigation Between Tools")
