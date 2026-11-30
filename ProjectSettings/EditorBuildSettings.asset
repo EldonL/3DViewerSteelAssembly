@@ -4,5 +4,8 @@
 EditorBuildSettings:
   m_ObjectHideFlags: 0
   serializedVersion: 2
-  m_Scenes: []
+  m_Scenes:
+  - enabled: 1
+    path: Assets/_3DViewerSteelAssembly/Scenes/main.unity
+    guid: 41721a1f179bced4eaefec68a8a7d387
   m_configObjects: {}
