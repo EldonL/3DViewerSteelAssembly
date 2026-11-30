@@ -99,6 +99,9 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: 6549476639993055249, guid: 7c090dfc7df70e343b3780f0b82ff429, type: 3}
       insertIndex: -1
       addedObject: {fileID: 5038673012917333655}
+    - targetCorrespondingSourceObject: {fileID: 6549476639993055249, guid: 7c090dfc7df70e343b3780f0b82ff429, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 7271318237461259089}
   m_SourcePrefab: {fileID: 100100000, guid: 7c090dfc7df70e343b3780f0b82ff429, type: 3}
 --- !u!224 &1535491311799928884 stripped
 RectTransform:
@@ -126,3 +129,32 @@ MonoBehaviour:
   _squareButtonPrefab: {fileID: 8889032159102425111, guid: 868c0e648a9ae504bafd14bbced101ea, type: 3}
   ButtonSOList: {fileID: 11400000, guid: 3c41a59113f1e164e8cffcd8a1519824, type: 2}
   _isAllowEnableDisableButton: 1
+--- !u!114 &7271318237461259089
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7761157222410550143}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 65e8fc9c056279044959d67ca92f6a43, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  sendReceiveEventSO: {fileID: 11400000, guid: a8e4e18e3abb4434f8c21bbbd2202d3c, type: 2}
+  response:
+    m_PersistentCalls:
+      m_Calls:
+      - m_Target: {fileID: 5038673012917333655}
+        m_TargetAssemblyTypeName: ThreeDViewerSteelAssembly.UIs.Elements.MoveRotationTab,
+          Assembly-CSharp
+        m_MethodName: EnableButtonInteractionsOnThisBarWhenCustomSelected
+        m_Mode: 1
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
