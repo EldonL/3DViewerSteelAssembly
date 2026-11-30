@@ -35,7 +35,6 @@ namespace ThreeDViewerSteelAssembly.SceneControllers
         private Quaternion _selectedModelStartRotation;
         [SerializeField] private GameObject _pivot;
         private Vector3 _pivotStartPosition;
-        private readonly RaycastHit[] _pivotRaycastHits = new RaycastHit[32];
         private bool _isRotatingDrag;
         [SerializeField] private LineLabelWithDistance _lineLabelWithDistancePrefab;
         private MeasureNavigation _measureNavigation = MeasureNavigation.None;
@@ -158,28 +157,10 @@ namespace ThreeDViewerSteelAssembly.SceneControllers
         }
         private void UpdatePivotFromViewCenter()
         {
-
             var centerRay = _camera.ViewportPointToRay(new Vector3(0.5f, 0.5f));
-            var hitCount = Physics.RaycastNonAlloc(centerRay, _pivotRaycastHits, _camera.farClipPlane);
-            var closestDistance = float.PositiveInfinity;
-            var foundModelHit = false;
-            var closestHit = default(RaycastHit);
-
-            for (var i = 0; i < hitCount; i++)
+            if (Physics.Raycast(centerRay, out var hit, _camera.farClipPlane))
             {
-                var hit = _pivotRaycastHits[i];
-                if (hit.distance < closestDistance)
-                {
-                    closestDistance = hit.distance;
-                    closestHit = hit;
-                    foundModelHit = true;
-                }
-            }
-
-            if (foundModelHit)
-            {
-                _pivot.transform.position = closestHit.point;
-
+                _pivot.transform.position = hit.point;
             }
         }
 
@@ -337,23 +318,12 @@ namespace ThreeDViewerSteelAssembly.SceneControllers
 
         private bool TryGetSelectedModelHit(Vector2 screenPosition, out RaycastHit selectedModelHit)
         {
-            var hits = Physics.RaycastAll(_camera.ScreenPointToRay(screenPosition), _camera.farClipPlane);
-            var closestDistance = float.PositiveInfinity;
-            selectedModelHit = default;
-
-            foreach (var hit in hits)
+            if (!Physics.Raycast(_camera.ScreenPointToRay(screenPosition), out selectedModelHit))
             {
-
-                if (hit.distance >= closestDistance)
-                {
-                    continue;
-                }
-
-                closestDistance = hit.distance;
-                selectedModelHit = hit;
+                return false;
             }
 
-            return closestDistance < float.PositiveInfinity;
+            return selectedModelHit.transform == selectedModelHit.transform.IsChildOf(_selectedModel.transform);
         }
 
     }
