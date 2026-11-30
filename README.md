@@ -24,7 +24,7 @@ The pivot only appears when user rotates and the pivot's scale is updated so tha
 Poor results: 
 1. For "The pivot is always near the centre of the view" if the selected model is slightly out of view, say only 1/3 is viewable from the camera, then the pivot will go to the nearest hit point so the pivot will not be in the center of the view but the closest hit point that the camera sees. 
 
-2. When model is rotating, the raycast could hit a different point on the model which shifts the model. 
+2. When model is rotating, the raycast could hit a different point on the model which can sometime shift the pivot. 
 ## Snapping
 Since I'm assuming I know the model from the Start(), I stored the edge and corner information at the start. 
 
